@@ -1,0 +1,49 @@
+{
+  "title": "The Spare Key",
+  "chat": "Roommates",
+  "subtitle": "Chat Stories",
+  "caption": "Sharing a room teaches you how differently people define \"safe.\" #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Sam",
+      "text": "I put the spare key somewhere safe.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Me",
+      "text": "Nice. Where?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Sam",
+      "text": "In the lockbox.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Me",
+      "text": "What's the combination?",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "bright"
+    },
+    {
+      "speaker": "Sam",
+      "text": "I put that somewhere safe too.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Me",
+      "text": "Inside the lockbox?",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "bright"
+    },
+    {
+      "speaker": "Sam",
+      "text": "Yes.",
+      "voice": "af_bella",
+      "effect": "dry"
+    }
+  ]
+}

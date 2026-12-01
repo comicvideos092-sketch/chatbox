@@ -1,0 +1,37 @@
+{
+  "title": "The Weather Expert",
+  "chat": "Family chat",
+  "subtitle": "Chat Stories",
+  "caption": "My dad has competition in meteorology. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Dad",
+      "text": "Bring a jacket. It's going to rain.",
+      "voice": "am_adam"
+    },
+    {
+      "speaker": "Me",
+      "text": "There's no rain in the forecast.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Dad",
+      "text": "Your mother put an umbrella by the door.",
+      "voice": "am_adam"
+    },
+    {
+      "speaker": "Me",
+      "text": "Is that your forecast?",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "bright"
+    },
+    {
+      "speaker": "Dad",
+      "text": "It's my instruction.",
+      "voice": "am_adam",
+      "effect": "dry"
+    }
+  ]
+}

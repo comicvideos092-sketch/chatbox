@@ -1,0 +1,36 @@
+{
+  "title": "One More Minute",
+  "chat": "Friends chat",
+  "subtitle": "Chat Stories",
+  "caption": "Being fashionably late is all about perspective. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Alex",
+      "text": "I'm one minute away.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Me",
+      "text": "I can see your location. You're at home.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Alex",
+      "text": "One minute away from leaving.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Me",
+      "text": "You said that ten minutes ago.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Alex",
+      "text": "I was ten minutes away then. That's progress.",
+      "voice": "af_nicole",
+      "effect": "dry"
+    }
+  ]
+}

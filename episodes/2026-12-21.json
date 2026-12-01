@@ -1,0 +1,37 @@
+{
+  "title": "Everything Is Fine",
+  "chat": "Family group",
+  "subtitle": "Chat Stories",
+  "caption": "The family group has exactly one emergency setting. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Mom",
+      "text": "Nobody panic.",
+      "voice": "af_heart"
+    },
+    {
+      "speaker": "Me",
+      "text": "That is a terrible way to start a message.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Mom",
+      "text": "I found the remote.",
+      "voice": "af_heart"
+    },
+    {
+      "speaker": "Me",
+      "text": "Did anyone know it was missing?",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "bright"
+    },
+    {
+      "speaker": "Mom",
+      "text": "You do now.",
+      "voice": "af_heart",
+      "effect": "dry"
+    }
+  ]
+}

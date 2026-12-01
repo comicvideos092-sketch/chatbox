@@ -1,0 +1,49 @@
+{
+  "title": "A Small Favor",
+  "chat": "Building chat",
+  "subtitle": "Chat Stories",
+  "caption": "Our neighbor offered to return the package anytime. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Alex",
+      "text": "I signed for your package. Come by anytime.",
+      "voice": "am_adam"
+    },
+    {
+      "speaker": "Me",
+      "text": "Thanks! I'll stop by at eight.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Alex",
+      "text": "Eight is a little late.",
+      "voice": "am_adam"
+    },
+    {
+      "speaker": "Me",
+      "text": "Seven?",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "bright"
+    },
+    {
+      "speaker": "Alex",
+      "text": "Dinner.",
+      "voice": "am_adam"
+    },
+    {
+      "speaker": "Me",
+      "text": "What did you mean by anytime?",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "bright"
+    },
+    {
+      "speaker": "Alex",
+      "text": "Right now. I'm blocking the door with it.",
+      "voice": "am_adam",
+      "effect": "dry"
+    }
+  ]
+}

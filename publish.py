@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 import cloudinary
 import cloudinary.uploader
 
-TARGETS = ("instagram", "facebook", "tiktok", "youtube")
+TARGETS = ("instagram", "tiktok", "youtube")
 ISTANBUL = ZoneInfo("Europe/Istanbul")
 
 def setting(*names):
@@ -59,7 +59,6 @@ def resolve_channels():
     requested_org = setting("BUFFER_ORGANIZATION_ID")
     candidates = []
     missing = set(TARGETS)
-    facebook_notes = set()
     for organization in account["organizations"]:
         if requested_org and organization["id"] != requested_org:
             continue
@@ -71,42 +70,22 @@ def resolve_channels():
             }
         """, {"id": organization["id"]})["channels"]
         ready = {}
-        for channel in channels:
-            if channel["service"] != "facebook":
-                continue
-            if channel["type"] != "page":
-                facebook_notes.add("a Facebook connection exists but is not a Page")
-            elif channel["isDisconnected"]:
-                facebook_notes.add("the Facebook Page is disconnected")
-            elif channel["isLocked"]:
-                facebook_notes.add("the Facebook Page is locked")
-            elif channel["isQueuePaused"]:
-                facebook_notes.add("the Facebook Page queue is paused")
-            elif "scheduleUpdates" not in channel["allowedActions"]:
-                facebook_notes.add("the API key cannot schedule posts for the Facebook Page")
-            else:
-                facebook_notes.add("at least one eligible Facebook Page exists")
         for service in TARGETS:
             matches = [
                 c for c in channels if c["service"] == service and
-                (service != "facebook" or c["type"] == "page")
-                and not (c["isDisconnected"] or c["isLocked"] or c["isQueuePaused"])
+                not (c["isDisconnected"] or c["isLocked"] or c["isQueuePaused"])
                 and "scheduleUpdates" in c["allowedActions"]
             ]
             if len(matches) == 1:
                 ready[service] = matches[0]["id"]
         if len(set(TARGETS) - ready.keys()) < len(missing):
             missing = set(TARGETS) - ready.keys()
-        if {"instagram", "tiktok", "youtube"}.issubset(ready):
+        if len(ready) == len(TARGETS):
             candidates.append((organization["id"], ready))
     if len(candidates) != 1:
         detail = ", ".join(sorted(missing)) or "multiple eligible organizations"
         raise RuntimeError(f"Could not resolve one active channel per service: {detail}.")
-    org, ready = candidates[0]
-    if "facebook" not in ready:
-        detail = "; ".join(sorted(facebook_notes)) or "no Facebook Page is connected to the Buffer organization"
-        print(f"Facebook: no unambiguous eligible page ({detail}).", flush=True)
-    return org, ready
+    return candidates[0]
 
 def upload_video(video, day):
     if not setting("CLOUDINARY_URL"):
@@ -152,7 +131,6 @@ def schedule(channel, service, due, episode, video_url):
     title = episode["title"]
     metadata = {
         "instagram":{"type":"reel","shouldShareToFeed":True,"isAiGenerated":True},
-        "facebook":{"type":"reel"},
         "tiktok":{"isAiGenerated":True},
         "youtube":{"type":"short","title":title,"categoryId":"23","privacy":"public",
                    "madeForKids":False,"isAiGenerated":True},
@@ -197,7 +175,7 @@ def main():
     if args.mode == "schedule" and datetime.now(ISTANBUL) >= noon:
         raise RuntimeError("Istanbul noon has passed for this episode. No late post was created.")
     video_url = None
-    failures = ["facebook: no eligible page"] if args.mode == "verify" and "facebook" not in channels else []
+    failures = []
     for service, channel in channels.items():
         try:
             items = items_at_slot(org,channel,due)

@@ -1,0 +1,42 @@
+{
+  "title": "The Doorbell",
+  "chat": "Family group",
+  "subtitle": "Chat Stories",
+  "caption": "Mom has been waiting for one very specific delivery. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Mom",
+      "text": "The doorbell rang. Can you get it?",
+      "voice": "am_adam"
+    },
+    {
+      "speaker": "Me",
+      "text": "It's Dad.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Mom",
+      "text": "Why is Dad ringing?",
+      "voice": "am_adam"
+    },
+    {
+      "speaker": "Me",
+      "text": "He forgot his keys.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Mom",
+      "text": "Again?",
+      "voice": "am_adam",
+      "effect": "bright"
+    },
+    {
+      "speaker": "Dad",
+      "text": "No. I remembered them yesterday.",
+      "voice": "am_adam",
+      "effect": "dry"
+    }
+  ]
+}

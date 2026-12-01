@@ -1,0 +1,37 @@
+{
+  "title": "The New Year Plan",
+  "chat": "Friends chat",
+  "subtitle": "Chat Stories",
+  "caption": "The quietest New Year's party is very carefully planned. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Olivia",
+      "text": "Come over for New Year's Eve. Very low-key.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Me",
+      "text": "How low-key?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Olivia",
+      "text": "We do the countdown at nine.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Me",
+      "text": "What happens at midnight?",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "bright"
+    },
+    {
+      "speaker": "Olivia",
+      "text": "We wake up to turn our phones off.",
+      "voice": "af_nicole",
+      "effect": "dry"
+    }
+  ]
+}

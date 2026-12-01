@@ -1,0 +1,36 @@
+{
+  "title": "Working From Home",
+  "chat": "Roommates",
+  "subtitle": "Chat Stories",
+  "caption": "Somebody took \"make yourself at home\" too far. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Jamie",
+      "text": "I'm working from home today. Could you be quiet?",
+      "voice": "af_heart"
+    },
+    {
+      "speaker": "Me",
+      "text": "Sure. I have a meeting at ten.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Jamie",
+      "text": "Can you take it at work?",
+      "voice": "af_heart"
+    },
+    {
+      "speaker": "Me",
+      "text": "This is my home too.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Jamie",
+      "text": "I know. That's why I thought you could cover the doorbell.",
+      "voice": "af_heart",
+      "effect": "dry"
+    }
+  ]
+}

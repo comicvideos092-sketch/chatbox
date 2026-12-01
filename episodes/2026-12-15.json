@@ -1,0 +1,37 @@
+{
+  "title": "Picture Day",
+  "chat": "Family chat",
+  "subtitle": "Chat Stories",
+  "caption": "Asking Mom for one candid photo was optimistic. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Mom",
+      "text": "I took a candid picture of you.",
+      "voice": "af_heart"
+    },
+    {
+      "speaker": "Me",
+      "text": "Can I see it?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Mom",
+      "text": "After dinner. We have to take it again.",
+      "voice": "af_heart"
+    },
+    {
+      "speaker": "Me",
+      "text": "How is that candid?",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "bright"
+    },
+    {
+      "speaker": "Mom",
+      "text": "Just try to look surprised like you did the first time.",
+      "voice": "af_heart",
+      "effect": "dry"
+    }
+  ]
+}

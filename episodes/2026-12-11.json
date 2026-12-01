@@ -1,0 +1,36 @@
+{
+  "title": "The Group Gift",
+  "chat": "Friends chat",
+  "subtitle": "Chat Stories",
+  "caption": "A very organized plan for a very small gift. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Olivia",
+      "text": "I'm collecting ten dollars each for Jake's gift.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Me",
+      "text": "What are we getting him?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Olivia",
+      "text": "A twenty-dollar gift card.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Me",
+      "text": "There are six of us.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Olivia",
+      "text": "And a card with room for six signatures.",
+      "voice": "af_nicole",
+      "effect": "dry"
+    }
+  ]
+}

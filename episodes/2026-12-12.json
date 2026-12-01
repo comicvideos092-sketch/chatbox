@@ -1,0 +1,37 @@
+{
+  "title": "The Emergency Contact",
+  "chat": "Family chat",
+  "subtitle": "Chat Stories",
+  "caption": "Dad took this form extremely seriously. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Dad",
+      "text": "I put you down as my emergency contact.",
+      "voice": "am_adam"
+    },
+    {
+      "speaker": "Me",
+      "text": "Of course. What was the form for?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Dad",
+      "text": "A gym membership.",
+      "voice": "am_adam"
+    },
+    {
+      "speaker": "Me",
+      "text": "Are you going to start lifting weights?",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "bright"
+    },
+    {
+      "speaker": "Dad",
+      "text": "No. I need someone to stop me signing up for things.",
+      "voice": "am_adam",
+      "effect": "dry"
+    }
+  ]
+}

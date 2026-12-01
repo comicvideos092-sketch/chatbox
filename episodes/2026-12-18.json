@@ -1,0 +1,31 @@
+{
+  "title": "Typing Indicator",
+  "chat": "Chat with Dad",
+  "subtitle": "Chat Stories",
+  "caption": "Dad writes the way some people make speeches. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Me",
+      "text": "Dad, what did you think of the movie?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Dad",
+      "text": "It was good.",
+      "voice": "am_adam"
+    },
+    {
+      "speaker": "Me",
+      "text": "You were typing for six minutes.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Dad",
+      "text": "I had it in all caps. Took a while to make it sound less angry.",
+      "voice": "am_adam",
+      "effect": "dry"
+    }
+  ]
+}

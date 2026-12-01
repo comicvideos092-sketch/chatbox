@@ -1,0 +1,31 @@
+{
+  "title": "The Team Player",
+  "chat": "Work chat",
+  "subtitle": "Chat Stories",
+  "caption": "Nobody reads the agenda as closely as the person who wrote it. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Vanessa",
+      "text": "Does anyone have anything to add to the agenda?",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Me",
+      "text": "Can we put \"end meeting early\" at the top?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Vanessa",
+      "text": "That's usually at the bottom.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Me",
+      "text": "That's why we never get to it.",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "dry"
+    }
+  ]
+}

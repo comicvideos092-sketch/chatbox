@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths: ['episodes/*.json']
   schedule:
+    - cron: '15 7 * * *'
     - cron: '45 9 * * *'
   workflow_dispatch:
     inputs:
@@ -38,6 +39,7 @@ jobs:
       - name: Resolve operation and date
         id: selection
         env:
+          EVENT_CRON: ${{ github.event.schedule }}
           EVENT_NAME: ${{ github.event_name }}
           INPUT_MODE: ${{ inputs.mode }}
           INPUT_DAY: ${{ inputs.day }}
@@ -50,7 +52,11 @@ jobs:
 
           now = datetime.now(ZoneInfo("Europe/Istanbul"))
           event = os.environ["EVENT_NAME"]
-          mode = {"push":"schedule", "schedule":"verify"}.get(event, os.environ["INPUT_MODE"])
+          mode = os.environ["INPUT_MODE"]
+          if event == "push" or (event == "schedule" and os.environ["EVENT_CRON"] == "15 7 * * *"):
+              mode = "schedule"
+          elif event == "schedule":
+              mode = "verify"
           assert mode in ("preflight", "schedule", "verify"), "Unknown operation"
           day = date.fromisoformat(os.environ["INPUT_DAY"] or now.date().isoformat())
           if mode != "preflight" and not Path(f"episodes/{day}.json").is_file():

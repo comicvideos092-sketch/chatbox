@@ -1,0 +1,36 @@
+{
+  "title": "The Early Bird",
+  "chat": "Friends chat",
+  "subtitle": "Chat Stories",
+  "caption": "The friend who needed five minutes was surprisingly specific. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Mia",
+      "text": "I need five more minutes.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Me",
+      "text": "Okay. Are you getting dressed?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Mia",
+      "text": "I'm deciding whether to get dressed.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Me",
+      "text": "That's a different five minutes.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Mia",
+      "text": "You're right. Give me ten.",
+      "voice": "af_bella",
+      "effect": "dry"
+    }
+  ]
+}

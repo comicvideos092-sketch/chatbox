@@ -1,0 +1,36 @@
+{
+  "title": "The Password Hint",
+  "chat": "Roommates",
+  "subtitle": "Chat Stories",
+  "caption": "My roommate takes password hints very literally. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Jamie",
+      "text": "What's the Wi-Fi password?",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Me",
+      "text": "It's on the fridge.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Jamie",
+      "text": "It says \"Buy milk.\"",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Me",
+      "text": "Wrong note.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Jamie",
+      "text": "Too late. The milk is here. Now what's the password?",
+      "voice": "af_nicole",
+      "effect": "dry"
+    }
+  ]
+}

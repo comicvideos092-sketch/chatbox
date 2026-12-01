@@ -1,0 +1,36 @@
+{
+  "title": "No Pressure",
+  "chat": "Work chat",
+  "subtitle": "Chat Stories",
+  "caption": "The message said no pressure. The follow-up felt different. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Nina",
+      "text": "No pressure, but did you get my email?",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Me",
+      "text": "I did.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Nina",
+      "text": "Great. Just checking.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Me",
+      "text": "I'll read it after lunch.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Nina",
+      "text": "Perfect. What time is your lunch?",
+      "voice": "af_bella",
+      "effect": "dry"
+    }
+  ]
+}

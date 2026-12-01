@@ -1,0 +1,37 @@
+{
+  "title": "The Checkout Line",
+  "chat": "Shopping chat",
+  "subtitle": "Chat Stories",
+  "caption": "The shortest checkout line had a condition. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Casey",
+      "text": "Quickest checkout line in the whole store. Get in it.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Me",
+      "text": "It says \"Staff only.\"",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Casey",
+      "text": "That explains why they kept asking me where the batteries are.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Me",
+      "text": "Did you tell them?",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "bright"
+    },
+    {
+      "speaker": "Casey",
+      "text": "Aisle four. I picked some up on the way.",
+      "voice": "af_nicole",
+      "effect": "dry"
+    }
+  ]
+}

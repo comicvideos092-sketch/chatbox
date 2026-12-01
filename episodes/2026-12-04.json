@@ -1,0 +1,43 @@
+{
+  "title": "Just One Slide",
+  "chat": "Project chat",
+  "subtitle": "Chat Stories",
+  "caption": "Some presentations are longer on the inside. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Manager",
+      "text": "Can you cut the presentation down to one slide?",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Me",
+      "text": "Done. Sending it now.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Manager",
+      "text": "Why is there a link on the slide?",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Me",
+      "text": "It opens the other twenty slides.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Manager",
+      "text": "What's the title?",
+      "voice": "af_bella",
+      "effect": "bright"
+    },
+    {
+      "speaker": "Me",
+      "text": "Further reading.",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "dry"
+    }
+  ]
+}

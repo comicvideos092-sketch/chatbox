@@ -1,0 +1,37 @@
+{
+  "title": "The Gift Receipt",
+  "chat": "Family chat",
+  "subtitle": "Chat Stories",
+  "caption": "Dad likes a good gift. Especially when he can keep part of it. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Dad",
+      "text": "I hope you liked the sweater.",
+      "voice": "am_adam"
+    },
+    {
+      "speaker": "Me",
+      "text": "I do, thanks! Did you keep the receipt?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Dad",
+      "text": "Of course.",
+      "voice": "am_adam"
+    },
+    {
+      "speaker": "Me",
+      "text": "Could you send it over?",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "bright"
+    },
+    {
+      "speaker": "Dad",
+      "text": "I framed it. It was forty percent off.",
+      "voice": "am_adam",
+      "effect": "dry"
+    }
+  ]
+}

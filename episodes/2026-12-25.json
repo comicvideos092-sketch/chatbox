@@ -1,0 +1,25 @@
+{
+  "title": "The Holiday Photo",
+  "chat": "Family group",
+  "subtitle": "Chat Stories",
+  "caption": "Every family has one person directing the group photo. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Aunt Linda",
+      "text": "Everyone smile. I'm sending the photo to the group.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Me",
+      "text": "Linda, you're not in it.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Aunt Linda",
+      "text": "I know. That's why I look so good in this one.",
+      "voice": "af_bella",
+      "effect": "dry"
+    }
+  ]
+}

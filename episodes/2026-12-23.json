@@ -1,0 +1,36 @@
+{
+  "title": "The Leftovers",
+  "chat": "Family chat",
+  "subtitle": "Chat Stories",
+  "caption": "Leftovers in this house have their own terms and conditions. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Mom",
+      "text": "There are leftovers in the fridge. Help yourself.",
+      "voice": "af_heart"
+    },
+    {
+      "speaker": "Me",
+      "text": "I ate the last slice of pie.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Mom",
+      "text": "The pie wasn't leftovers.",
+      "voice": "af_heart"
+    },
+    {
+      "speaker": "Me",
+      "text": "It was in the leftovers container.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Mom",
+      "text": "That's where I hide it from your dad.",
+      "voice": "af_heart",
+      "effect": "dry"
+    }
+  ]
+}

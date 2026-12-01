@@ -1,0 +1,36 @@
+{
+  "title": "The Bad Influence",
+  "chat": "Dog sitter chat",
+  "subtitle": "Chat Stories",
+  "caption": "Somebody taught the dog a very useful trick. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Sam",
+      "text": "Your dog has learned a new trick.",
+      "voice": "am_fenrir"
+    },
+    {
+      "speaker": "Me",
+      "text": "Really? What can he do?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Sam",
+      "text": "He sits in front of the treat jar and stares at me.",
+      "voice": "am_fenrir"
+    },
+    {
+      "speaker": "Me",
+      "text": "He already knew that.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Sam",
+      "text": "The new part is it works.",
+      "voice": "am_fenrir",
+      "effect": "dry"
+    }
+  ]
+}

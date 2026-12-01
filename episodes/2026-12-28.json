@@ -1,0 +1,37 @@
+{
+  "title": "The Book Club",
+  "chat": "Friends chat",
+  "subtitle": "Chat Stories",
+  "caption": "Our book club has been very good at choosing snacks. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Mia",
+      "text": "Did you finish the book?",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Me",
+      "text": "No. Did you?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Mia",
+      "text": "No.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Me",
+      "text": "Should we reschedule the meeting?",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "bright"
+    },
+    {
+      "speaker": "Mia",
+      "text": "What, and waste a perfectly good cheese board?",
+      "voice": "af_bella",
+      "effect": "dry"
+    }
+  ]
+}

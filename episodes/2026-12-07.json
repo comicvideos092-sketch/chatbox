@@ -1,0 +1,37 @@
+{
+  "title": "An Honest Review",
+  "chat": "Family group",
+  "subtitle": "Chat Stories",
+  "caption": "My mother reviewed the restaurant before eating. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Mom",
+      "text": "I've given the restaurant five stars.",
+      "voice": "af_heart"
+    },
+    {
+      "speaker": "Me",
+      "text": "How was the food?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Mom",
+      "text": "We're still in the car.",
+      "voice": "af_heart"
+    },
+    {
+      "speaker": "Me",
+      "text": "Then what are the stars for?",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "bright"
+    },
+    {
+      "speaker": "Mom",
+      "text": "They have a parking spot right out front.",
+      "voice": "af_heart",
+      "effect": "dry"
+    }
+  ]
+}

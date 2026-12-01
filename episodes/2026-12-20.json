@@ -1,0 +1,36 @@
+{
+  "title": "The Secret Santa",
+  "chat": "Office group",
+  "subtitle": "Chat Stories",
+  "caption": "I asked for one hint. I got a customer-service ticket. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Nina",
+      "text": "Your Secret Santa asked what you want.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Me",
+      "text": "Can I have a hint about who it is?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Nina",
+      "text": "They asked me to keep it a secret.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Me",
+      "text": "Okay. Tell them I like coffee.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Nina",
+      "text": "Thanks. What size is your coffee maker at home?",
+      "voice": "af_bella",
+      "effect": "dry"
+    }
+  ]
+}

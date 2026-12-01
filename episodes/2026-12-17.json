@@ -1,0 +1,37 @@
+{
+  "title": "The New Hobby",
+  "chat": "Friends chat",
+  "subtitle": "Chat Stories",
+  "caption": "A remarkably specific reason to join a running club. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Taylor",
+      "text": "I joined a running club.",
+      "voice": "af_heart"
+    },
+    {
+      "speaker": "Me",
+      "text": "That's great. How far do you run?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Taylor",
+      "text": "So far I've made it to the café they meet at.",
+      "voice": "af_heart"
+    },
+    {
+      "speaker": "Me",
+      "text": "Then what happens?",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "bright"
+    },
+    {
+      "speaker": "Taylor",
+      "text": "They leave. I get a table.",
+      "voice": "af_heart",
+      "effect": "dry"
+    }
+  ]
+}
