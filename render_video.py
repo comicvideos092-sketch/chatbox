@@ -8,6 +8,7 @@ import subprocess
 import wave
 from functools import lru_cache
 from pathlib import Path
+from urllib.error import URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
@@ -110,6 +111,18 @@ ImageDraw.Draw(photo_mask).rounded_rectangle((0,0,203,152),14,fill=255)
 palette=("#efaa93","#a9a5fa","#99d8b4","#ffc674")
 senders=list(dict.fromkeys(beat["speaker"] for beat in beats if not beat.get("outgoing")))
 
+def picture_for(spec):
+    if not spec:
+        return None
+    if spec.get("file") == "assets/birthday-cake.jpg":
+        with Image.open(spec["file"]) as image:
+            return image.convert("RGB")
+    try:
+        return photo_asset(spec["url"])
+    except URLError:
+        print("Optional photo is unavailable from the image host.",flush=True)
+        return None
+
 def message_card(beat):
     sender,message=beat["speaker"],beat["text"]
     if beat.get("effect")=="ring":
@@ -120,7 +133,8 @@ def message_card(beat):
         return card
     mine=beat.get("outgoing",False)
     rows=wrap(message,36,474 if mine else 534)
-    height=42*len(rows)+(45 if mine else 39)+(184 if beat.get("photo") else 0)
+    picture=picture_for(beat.get("photo")) if not mine else None
+    height=42*len(rows)+(45 if mine else 39)+(184 if picture is not None else 0)
     card=Image.new("RGB",(W,height),BG)
     draw=ImageDraw.Draw(card)
     if mine:
@@ -133,10 +147,10 @@ def message_card(beat):
         label(draw,LEFT,1,sender,20,palette[senders.index(sender)%len(palette)],bold=True)
         for i,row in enumerate(rows):
             label(draw,LEFT,32+i*42,row,36)
-        if beat.get("photo"):
+        if picture is not None:
             photo=beat["photo"]
             y=height-183
-            card.paste(photo_asset(photo["url"]),(LEFT,y),photo_mask)
+            card.paste(picture,(LEFT,y),photo_mask)
             label(draw,LEFT,y+160,photo["credit"][:90],13,MUTED)
     return card
 
