@@ -1,0 +1,16 @@
+{
+  "title": "A Quiet Birthday",
+  "chat": "Family group",
+  "subtitle": "38 members",
+  "caption": "Ben asked for a quiet birthday. The family group had other plans. #ChatStories #TextComedy #FamilyGroupChat",
+  "beats": [
+    {"speaker":"Mom","text":"What do you want for your birthday?","voice":"af_heart","photo":{"url":"https://www.publicdomainpictures.net/pictures/30000/velka/birthday-cake-1347282826ZRz.jpg","credit":"Petr Kratochvil · Public Domain Pictures"}},
+    {"speaker":"Ben","text":"A quiet day. No calls, please.","voice":"am_michael","outgoing":true},
+    {"speaker":"Mom","text":"Of course, honey.","voice":"af_heart"},
+    {"speaker":"Mom","text":"@everyone Please don't call Ben tomorrow. He wants a quiet day.","spoken":"Everyone. Please don't call Ben tomorrow. He wants a quiet day.","voice":"af_heart","effect":"emphasis"},
+    {"speaker":"Aunt Linda","text":"Can I call him to tell him I won't call?","voice":"af_bella","effect":"bright"},
+    {"speaker":"Dad","text":"Missed voice call","effect":"ring"},
+    {"speaker":"Ben","text":"Mom!","voice":"am_michael","outgoing":true,"effect":"surprise"},
+    {"speaker":"Mom","text":"I said tomorrow, sweetheart.","voice":"af_heart","effect":"dry"}
+  ]
+}
