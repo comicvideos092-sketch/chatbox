@@ -124,7 +124,7 @@ def items_at_slot(org, channel, due):
         }
     """, {"organization": org, "channel": channel, "due": due})["posts"]
     if result["pageInfo"]["hasNextPage"]:
-        raise RuntimeError("Unexpected number of Buffer posts in one noon slot.")
+        raise RuntimeError("Unexpected number of Buffer posts in one publication slot.")
     return [edge["node"] for edge in result["edges"]]
 
 def schedule(channel, service, due, episode, video_url):
@@ -158,6 +158,23 @@ def schedule(channel, service, due, episode, video_url):
         raise RuntimeError("Buffer returned a different publication time.")
     return post
 
+def reschedule(post_id, due):
+    result = graphql("""
+        mutation MoveEpisode($input: EditPostInput!) {
+          editPost(input:$input) {
+            ... on PostActionSuccess { post { id dueAt status } }
+            ... on MutationError { message }
+          }
+        }
+    """, {"input":{"id":post_id,"dueAt":due,"mode":"customScheduled","schedulingType":"automatic"}},
+        mutation=True)["editPost"]
+    post = result.get("post")
+    if not post:
+        raise RuntimeError(f"Buffer rejected the new time: {result.get('message','no receipt returned')}")
+    if datetime.fromisoformat(post["dueAt"]) != datetime.fromisoformat(due) or post["status"] != "scheduled":
+        raise RuntimeError("Buffer did not confirm a scheduled post at 19:00.")
+    return post
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", choices=["schedule","verify","preflight"])
@@ -165,15 +182,17 @@ def main():
     parser.add_argument("--video", type=Path)
     args = parser.parse_args()
     day = date.fromisoformat(args.day)
-    noon = datetime.combine(day,clock(12),tzinfo=ISTANBUL)
-    due = noon.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
+    evening = datetime.combine(day,clock(19),tzinfo=ISTANBUL)
+    due = evening.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
+    old_due = evening.replace(hour=12).astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
+
     org, channels = resolve_channels()
     print(f"Verified active Buffer channels for Chat Stories: {', '.join(channels)}.", flush=True)
     if args.mode == "preflight":
         return
     episode = json.loads(Path(f"episodes/{day}.json").read_text())
-    if args.mode == "schedule" and datetime.now(ISTANBUL) >= noon:
-        raise RuntimeError("Istanbul noon has passed for this episode. No late post was created.")
+    if args.mode == "schedule" and datetime.now(ISTANBUL) >= evening:
+        raise RuntimeError("Istanbul 19:00 has passed for this episode. No late post was created.")
     video_url = None
     failures = []
     for service, channel in channels.items():
@@ -181,13 +200,23 @@ def main():
             items = items_at_slot(org,channel,due)
             matches = [post for post in items if post["text"] == episode["caption"]]
             if len(matches) > 1:
-                raise RuntimeError("Multiple matching posts at noon.")
-            if matches:
+                raise RuntimeError("Multiple matching posts at 19:00.")
+            earlier = []
+            if args.mode == "schedule" and day == date(2026,12,2):
+                earlier = [
+                    item for item in items_at_slot(org, channel, old_due)
+                    if item["text"] == episode["caption"] and item["status"] in ("scheduled","sending","sent")
+                ]
+            if earlier:
+                if len(earlier) > 1 or items or earlier[0]["status"] != "scheduled":
+                    raise RuntimeError("An earlier matching post exists. No duplicate was created.")
+                post = reschedule(earlier[0]["id"], due)
+            elif matches:
                 post = matches[0]
             elif args.mode == "verify":
-                raise RuntimeError("No matching Buffer receipt for noon.")
+                raise RuntimeError("No matching Buffer receipt for 19:00.")
             elif items:
-                raise RuntimeError("Noon is occupied by different content.")
+                raise RuntimeError("19:00 is occupied by different content.")
             else:
                 if video_url is None:
                     video_url = upload_video(args.video,day)

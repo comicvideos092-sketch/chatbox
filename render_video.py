@@ -13,6 +13,7 @@ from urllib.request import Request, urlopen
 
 import numpy as np
 import onnxruntime as ort
+from imageio_ffmpeg import get_ffmpeg_exe
 from kokoro_onnx import Kokoro
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
@@ -29,6 +30,7 @@ for beat in beats:
         raise ValueError("Keep chat messages up to 135 characters and names up to 22.")
 
 RATE, FPS = 24000,30
+FFMPEG = get_ffmpeg_exe()
 opts=ort.SessionOptions()
 opts.intra_op_num_threads=4
 opts.inter_op_num_threads=1
@@ -50,7 +52,7 @@ for i, beat in enumerate(beats):
         active=np.flatnonzero(np.abs(samples)>.005)
         samples=samples[max(0,active[0]-700):active[-1]+1000]
         chain=f"rubberband=pitch={2**(pitch/12)}:pitchq=quality:formant=preserved,highpass=f=70"
-        audio=subprocess.run(["ffmpeg","-v","error","-f","f32le","-ac","1","-ar",str(RATE),
+        audio=subprocess.run([FFMPEG,"-v","error","-f","f32le","-ac","1","-ar",str(RATE),
                               "-i","pipe:0","-af",chain,"-f","f32le","pipe:1"],
                              input=samples.astype("<f4").tobytes(),capture_output=True,check=True)
         samples=np.frombuffer(audio.stdout,dtype="<f4").copy()
@@ -67,7 +69,7 @@ BG,WHITE,MUTED="#050506","#f5f5f9","#a7a9b7"
 
 @lru_cache
 def font(size,bold=False):
-    return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans"+("-Bold" if bold else "")+".ttf",size)
+    return ImageFont.truetype("fonts/DejaVuSans"+("-Bold" if bold else "")+".ttf",size)
 
 def label(draw,x,y,message,size=34,fill=WHITE,bold=False,anchor="lt"):
     draw.text((x,y),message,font=font(size,bold),fill=fill,anchor=anchor)
@@ -215,7 +217,7 @@ with wave.open(str(audio_path),"wb") as mix:
     mix.setparams((1,2,RATE,0,"NONE","not compressed"))
     mix.writeframes((np.clip(waveform,-1,1)*32767).astype("<i2").tobytes())
 
-cmd=["ffmpeg","-loglevel","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}",
+cmd=[FFMPEG,"-loglevel","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}",
      "-r",str(FPS),"-i","pipe:0","-i",str(audio_path),"-vf","scale=1080:1920:flags=lanczos",
      "-af","loudnorm=I=-16:TP=-1.5:LRA=9","-c:v","libx264","-threads","6","-preset","fast","-crf","19",
      "-pix_fmt","yuv420p","-ar","48000","-c:a","aac","-b:a","160k","-movflags","+faststart",str(args.output)]
