@@ -23,7 +23,7 @@ permissions:
 
 concurrency:
   group: chat-stories-buffer
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   publish:
