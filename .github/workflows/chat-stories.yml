@@ -3,7 +3,7 @@ name: Chat Stories publishing
 on:
   push:
     branches: [main]
-    paths: ['episodes/*.json']
+    paths: ['episodes/*.json', '.github/workflows/chat-stories.yml', 'publish.py']
   schedule:
     - cron: '15 14 * * *'
     - cron: '45 16 * * *'

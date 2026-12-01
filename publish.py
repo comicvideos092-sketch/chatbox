@@ -13,8 +13,6 @@ from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
-import cloudinary
-import cloudinary.uploader
 
 TARGETS = ("instagram", "tiktok", "youtube")
 ISTANBUL = ZoneInfo("Europe/Istanbul")
@@ -88,10 +86,19 @@ def resolve_channels():
     return candidates[0]
 
 def upload_video(video, day):
-    if not setting("CLOUDINARY_URL"):
-        cloud, key, secret = (setting(f"CLOUDINARY_{n}") for n in ("CLOUD_NAME","API_KEY","API_SECRET"))
-        if not all((cloud,key,secret)):
-            raise RuntimeError("Cloudinary Actions secrets are missing or their names differ.")
+    raw_url = os.environ.pop("CLOUDINARY_URL", "").strip().strip("'\"")
+    cloud_url = raw_url.removeprefix("CLOUDINARY_URL=").strip().strip("'\"")
+    cloud, key, secret = (setting(f"CLOUDINARY_{n}").strip() for n in ("CLOUD_NAME","API_KEY","API_SECRET"))
+    if not all((cloud,key,secret)) and not cloud_url.startswith("cloudinary://"):
+        raise RuntimeError("Cloudinary needs a cloudinary:// URL or the three separate Actions secrets.")
+    if not all((cloud,key,secret)):
+        os.environ["CLOUDINARY_URL"] = cloud_url
+    try:
+        import cloudinary
+        import cloudinary.uploader
+    except ValueError:
+        raise RuntimeError("The Cloudinary credentials URL is malformed.") from None
+    if all((cloud,key,secret)):
         cloudinary.config(cloud_name=cloud, api_key=key, api_secret=secret, secure=True)
     digest = hashlib.sha256(video.read_bytes()).hexdigest()[:16]
     try:
