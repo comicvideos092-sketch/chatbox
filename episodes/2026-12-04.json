@@ -1,58 +1,54 @@
 {
-  "title": "The Hotel Has My Voice",
-  "chat": "Hotel reception",
+  "title": "Mom Added My Date to the Family Chat",
+  "chat": "Family group",
   "subtitle": "Chat Stories",
-  "caption": "The front desk heard the call before I made it. #ChatStories #TextComedy",
+  "caption": "My mom tried to send my date the address. She sent the family group invite. #ChatStories #TextComedy",
   "beats": [
     {
-      "speaker": "Front Desk",
-      "text": "Please stop calling reception from beside your bed.",
+      "speaker": "Mia",
+      "text": "Mom, why did my date just join the family group?",
       "voice": "af_bella",
+      "outgoing": true,
       "effect": "surprise"
     },
     {
-      "speaker": "Guest",
-      "text": "I'm in the lobby. You are looking right at me.",
-      "voice": "am_michael",
-      "outgoing": true
+      "speaker": "Mom",
+      "text": "I tried to send him our address.",
+      "voice": "af_nicole"
     },
     {
-      "speaker": "Front Desk",
-      "text": "That's why I answered on speaker. Listen to the voice.",
-      "voice": "af_bella"
-    },
-    {
-      "speaker": "Guest",
-      "text": "That's me. Why am I asking for a bucket of ice?",
-      "voice": "am_michael",
-      "outgoing": true
-    },
-    {
-      "speaker": "Front Desk",
-      "text": "You made the same call yesterday. Then you asked for a towel.",
-      "voice": "af_bella"
-    },
-    {
-      "speaker": "Guest",
-      "text": "I checked in ten minutes ago. Can you ask what happens next?",
-      "voice": "am_michael",
-      "outgoing": true
-    },
-    {
-      "speaker": "Front Desk",
-      "text": "He says you lose the deposit.",
-      "voice": "af_bella"
-    },
-    {
-      "speaker": "Guest",
-      "text": "For what?",
-      "voice": "am_michael",
-      "outgoing": true
-    },
-    {
-      "speaker": "Front Desk",
-      "text": "Apparently, you'll try to fix this by unplugging the entire hotel.",
+      "speaker": "Mia",
+      "text": "You sent him the group invite. Delete it.",
       "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Mom",
+      "text": "Honey, he already saw the photos.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Mia",
+      "text": "Please tell me he didn't see the ice cream one.",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Mom",
+      "text": "He just asked why you were crying.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Mia",
+      "text": "I was six! The ice cream truck drove right past me.",
+      "voice": "af_bella",
+      "outgoing": true,
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Mom",
+      "text": "Oh. I meant the one from last Tuesday.",
+      "voice": "af_nicole",
       "effect": "dry"
     }
   ]
