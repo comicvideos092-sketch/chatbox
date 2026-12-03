@@ -3,7 +3,7 @@ name: Chat Stories publishing
 on:
   push:
     branches: [main]
-    paths: ['episodes/*.json']
+    paths: ['ready/*.json']
   schedule:
     - cron: '45 16 * * *'
   workflow_dispatch:
@@ -22,12 +22,17 @@ permissions:
 
 concurrency:
   group: chat-stories-buffer
-  cancel-in-progress: ${{ github.event_name == 'push' }}
+  cancel-in-progress: false
 
 jobs:
   publish:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        hour: [17, 19]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,8 +46,10 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           INPUT_MODE: ${{ inputs.mode }}
           INPUT_DAY: ${{ inputs.day }}
+          SLOT_HOUR: ${{ matrix.hour }}
         run: |
           python - <<'PY'
+          import json
           import os
           from datetime import date, datetime, time
           from pathlib import Path
@@ -57,12 +64,22 @@ jobs:
               mode = "verify"
           assert mode in ("preflight", "schedule", "verify"), "Unknown operation"
           day = date.fromisoformat(os.environ["INPUT_DAY"] or now.date().isoformat())
-          if mode != "preflight" and not Path(f"episodes/{day}.json").is_file():
-              raise SystemExit(f"Episode for {day} has not been committed.")
-          if mode == "schedule" and datetime.combine(day, time(19), now.tzinfo) <= now:
-              raise SystemExit(f"The Istanbul 19:00 slot for {day} has passed.")
+          hour = int(os.environ["SLOT_HOUR"])
+          slot = f"{day}-{hour:02d}"
+          if mode == "schedule":
+              ready = json.loads(Path(f"ready/{day}.json").read_text())
+              if ready != {"date": day.isoformat(), "hours": [17, 19]}:
+                  raise SystemExit("Both approved publication slots are required.")
+              for expected in (17, 19):
+                  if not Path(f"episodes/{day}-{expected}.json").is_file():
+                      raise SystemExit(f"Missing episode for {expected}:00.")
+              if datetime.combine(day, time(hour), now.tzinfo) <= now:
+                  raise SystemExit(f"The Istanbul {hour}:00 slot for {day} has passed.")
+          if mode == "verify" and not Path(f"episodes/{slot}.json").is_file():
+              if hour != 19 or not Path(f"episodes/{day}.json").is_file():
+                  raise SystemExit(f"No episode to verify for {slot}.")
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              print(f"mode={mode}", f"day={day}", sep="\n", file=output)
+              print(f"mode={mode}", f"day={day}", f"slot={slot}", sep="\n", file=output)
           PY
       - name: Install API client
         run: python -m pip install cloudinary==1.44.1
@@ -82,11 +99,12 @@ jobs:
       - name: Render and validate the video
         if: steps.selection.outputs.mode == 'schedule'
         env:
-          EPISODE_DAY: ${{ steps.selection.outputs.day }}
+          EPISODE_SLOT: ${{ steps.selection.outputs.slot }}
         run: |
           python -m pip install -r requirements.txt
           bash prepare_models.sh
-          python render_video.py "episodes/$EPISODE_DAY.json" output/episode.mp4
+          python prepare_short_audio.py "episodes/$EPISODE_SLOT.json" output
+          python render_short.py "episodes/$EPISODE_SLOT.json" output
           "$(python -c 'from imageio_ffmpeg import get_ffmpeg_exe; print(get_ffmpeg_exe())')" -v error -xerror -i output/episode.mp4 -f null -
       - name: Queue or verify Buffer posts
         env:
@@ -99,4 +117,5 @@ jobs:
           CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET || secrets.CLOUDINARY_SECRET }}
           EPISODE_DAY: ${{ steps.selection.outputs.day }}
           PUBLISH_MODE: ${{ steps.selection.outputs.mode }}
-        run: python publish.py "$PUBLISH_MODE" "$EPISODE_DAY" --video output/episode.mp4
+          SLOT_HOUR: ${{ matrix.hour }}
+        run: python publish.py "$PUBLISH_MODE" "$EPISODE_DAY" --hour "$SLOT_HOUR" --video output/episode.mp4

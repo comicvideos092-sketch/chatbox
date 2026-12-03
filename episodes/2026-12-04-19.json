@@ -1,0 +1,59 @@
+{
+  "title": "My Best Friend Sent Him the Screenshot",
+  "chat": "Besties",
+  "caption": "She had one job. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Liv",
+      "text": "Please tell me you didn't send him that screenshot.",
+      "voice": "af_bella",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Sam",
+      "text": "Which screenshot?",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Liv",
+      "text": "The one where I wrote that he's cute but he texts like my dentist.",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Sam",
+      "text": "I was explaining why you hadn't replied yet.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Liv",
+      "text": "You could've just said I was busy.",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Sam",
+      "text": "Hang on. He just replied to you.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Liv",
+      "text": "He says my appointment is confirmed for Friday.",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Sam",
+      "text": "Is that a yes?",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Liv",
+      "text": "Yes. Apparently it includes dinner and a free cleaning.",
+      "voice": "af_bella",
+      "outgoing": true,
+      "effect": "dry"
+    }
+  ]
+}

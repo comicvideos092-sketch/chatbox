@@ -1,0 +1,64 @@
+{
+  "title": "Mom Added My Date to the Family Chat",
+  "chat": "Family group",
+  "subtitle": "Chat Stories",
+  "caption": "My mom tried to send my date the address. She sent the family group invite. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Mia",
+      "text": "Mom, why did my date just join the family group?",
+      "voice": "af_bella",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Mom",
+      "text": "I tried to send him our address.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Mia",
+      "text": "You sent him the group invite. Delete it.",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Mom",
+      "text": "Honey, he already saw the photos.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Mia",
+      "text": "Please tell me he didn't see the ice cream one.",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Mom",
+      "text": "He just asked why you were crying.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Mia",
+      "text": "I was six! The ice cream truck drove right past me.",
+      "voice": "af_bella",
+      "outgoing": true,
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Mom",
+      "text": "Oh. I meant the one from last Tuesday.",
+      "voice": "af_nicole",
+      "effect": "dry"
+    },
+    {
+      "speaker": "Noah",
+      "text": "Should I pick you up, or should I follow the truck?",
+      "voice": "am_michael",
+      "effect": "dry"
+    }
+  ],
+  "photo_after": 7,
+  "photo_caption": "Last Tuesday · 4:12 PM",
+  "join_notice": "Noah joined the group"
+}

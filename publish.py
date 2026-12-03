@@ -1,4 +1,4 @@
-"""Queue the same daily video on the four connected Chat Stories channels."""
+"""Queue a Chat Stories episode on the three authorized channels."""
 
 import argparse
 import hashlib
@@ -85,7 +85,7 @@ def resolve_channels():
         raise RuntimeError(f"Could not resolve one active channel per service: {detail}.")
     return candidates[0]
 
-def upload_video(video, day):
+def upload_video(video, slot):
     raw_url = os.environ.pop("CLOUDINARY_URL", "").strip().strip("'\"")
     cloud_url = raw_url.removeprefix("CLOUDINARY_URL=").strip().strip("'\"")
     cloud, key, secret = (setting(f"CLOUDINARY_{n}").strip() for n in ("CLOUD_NAME","API_KEY","API_SECRET"))
@@ -103,7 +103,7 @@ def upload_video(video, day):
     digest = hashlib.sha256(video.read_bytes()).hexdigest()[:16]
     try:
         uploaded = cloudinary.uploader.upload(
-            str(video), resource_type="video", public_id=f"chat-stories/{day}-{digest}", overwrite=False,
+            str(video), resource_type="video", public_id=f"chat-stories/{slot}-{digest}", overwrite=False,
             timeout=90,
         )
     except Exception as error:
@@ -187,9 +187,13 @@ def main():
     parser.add_argument("mode", choices=["schedule","verify","preflight"])
     parser.add_argument("day", nargs="?", default=datetime.now(ISTANBUL).date().isoformat())
     parser.add_argument("--video", type=Path)
+    parser.add_argument("--hour", type=int, choices=(17, 19), default=19)
     args = parser.parse_args()
     day = date.fromisoformat(args.day)
-    evening = datetime.combine(day,clock(19),tzinfo=ISTANBUL)
+    hour = args.hour
+    slot = f"{day}-{hour:02d}"
+    clock_label = f"{hour:02d}:00"
+    evening = datetime.combine(day,clock(hour),tzinfo=ISTANBUL)
     due = evening.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
     old_due = evening.replace(hour=12).astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
 
@@ -197,9 +201,12 @@ def main():
     print(f"Verified active Buffer channels for Chat Stories: {', '.join(channels)}.", flush=True)
     if args.mode == "preflight":
         return
-    episode = json.loads(Path(f"episodes/{day}.json").read_text())
+    episode_path = Path(f"episodes/{slot}.json")
+    if not episode_path.exists() and hour == 19:
+        episode_path = Path(f"episodes/{day}.json")
+    episode = json.loads(episode_path.read_text())
     if args.mode == "schedule" and datetime.now(ISTANBUL) >= evening:
-        raise RuntimeError("Istanbul 19:00 has passed for this episode. No late post was created.")
+        raise RuntimeError(f"Istanbul {clock_label} has passed for this episode. No late post was created.")
     video_url = None
     failures = []
     for service, channel in channels.items():
@@ -207,9 +214,9 @@ def main():
             items = items_at_slot(org,channel,due)
             matches = [post for post in items if post["text"] == episode["caption"]]
             if len(matches) > 1:
-                raise RuntimeError("Multiple matching posts at 19:00.")
+                raise RuntimeError(f"Multiple matching posts at {clock_label}.")
             earlier = []
-            if args.mode == "schedule" and day == date(2026,12,2):
+            if args.mode == "schedule" and hour == 19 and day == date(2026,12,2):
                 earlier = [
                     item for item in items_at_slot(org, channel, old_due)
                     if item["text"] == episode["caption"] and item["status"] in ("scheduled","sending","sent")
@@ -221,17 +228,17 @@ def main():
             elif matches:
                 post = matches[0]
             elif args.mode == "verify":
-                raise RuntimeError("No matching Buffer receipt for 19:00.")
+                raise RuntimeError(f"No matching Buffer receipt for {clock_label}.")
             elif items:
-                raise RuntimeError("19:00 is occupied by different content.")
+                raise RuntimeError(f"{clock_label} is occupied by different content.")
             else:
                 if video_url is None:
-                    video_url = upload_video(args.video,day)
+                    video_url = upload_video(args.video,slot)
                 post = schedule(channel,service,due,episode,video_url)
             eligible = ("sent",) if args.mode == "verify" else ("scheduled","sending","sent")
             if post["status"] not in eligible:
                 raise RuntimeError(f"Buffer status is {post['status']}.")
-            print(f"{service}: {post['status']} at {post['dueAt']}")
+            print(f"{clock_label} {service}: {post['status']} at {post['dueAt']}")
         except (RuntimeError,ValueError,KeyError) as error:
             failures.append(f"{service}: {error}")
     if failures:
