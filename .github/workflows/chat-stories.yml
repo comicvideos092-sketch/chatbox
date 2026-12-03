@@ -3,9 +3,8 @@ name: Chat Stories publishing
 on:
   push:
     branches: [main]
-    paths: ['episodes/*.json', '.github/workflows/chat-stories.yml', 'publish.py']
+    paths: ['episodes/*.json']
   schedule:
-    - cron: '0 9 * * *'
     - cron: '45 16 * * *'
   workflow_dispatch:
     inputs:
@@ -39,7 +38,6 @@ jobs:
       - name: Resolve operation and date
         id: selection
         env:
-          EVENT_CRON: ${{ github.event.schedule }}
           EVENT_NAME: ${{ github.event_name }}
           INPUT_MODE: ${{ inputs.mode }}
           INPUT_DAY: ${{ inputs.day }}
@@ -53,7 +51,7 @@ jobs:
           now = datetime.now(ZoneInfo("Europe/Istanbul"))
           event = os.environ["EVENT_NAME"]
           mode = os.environ["INPUT_MODE"]
-          if event == "push" or (event == "schedule" and os.environ["EVENT_CRON"] == "0 9 * * *"):
+          if event == "push":
               mode = "schedule"
           elif event == "schedule":
               mode = "verify"
