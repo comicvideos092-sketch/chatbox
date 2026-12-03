@@ -1,40 +1,53 @@
 {
-  "title": "Just One Slide",
+  "title": "The Slide Nobody Would Read",
   "chat": "Project chat",
   "subtitle": "Chat Stories",
-  "caption": "Some presentations are longer on the inside. #ChatStories #TextComedy",
+  "caption": "The client found the slide they were never supposed to see. #ChatStories #TextComedy",
   "beats": [
     {
       "speaker": "Manager",
-      "text": "Can you cut the presentation down to one slide?",
-      "voice": "af_bella"
-    },
-    {
-      "speaker": "Me",
-      "text": "Done. Sending it now.",
-      "voice": "am_michael",
-      "outgoing": true
-    },
-    {
-      "speaker": "Manager",
-      "text": "Why is there a link on the slide?",
-      "voice": "af_bella"
-    },
-    {
-      "speaker": "Me",
-      "text": "It opens the other twenty slides.",
-      "voice": "am_michael",
-      "outgoing": true
-    },
-    {
-      "speaker": "Manager",
-      "text": "What's the title?",
+      "text": "Why did the client just ask for the second slide? We only sent one.",
       "voice": "af_bella",
-      "effect": "bright"
+      "effect": "surprise"
     },
     {
       "speaker": "Me",
-      "text": "Further reading.",
+      "text": "They clicked the tiny arrow in the corner.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Manager",
+      "text": "You hid the whole presentation behind an arrow?",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Me",
+      "text": "Only the twenty slides you asked me to remove.",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "dry"
+    },
+    {
+      "speaker": "Manager",
+      "text": "Fine. Did they like any of them?",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Me",
+      "text": "They loved slide fourteen. They want it on a billboard.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Manager",
+      "text": "Wait. What was on slide fourteen?",
+      "voice": "af_bella",
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Me",
+      "text": "Your note that said, 'Nobody is going to read this.'",
       "voice": "am_michael",
       "outgoing": true,
       "effect": "dry"
