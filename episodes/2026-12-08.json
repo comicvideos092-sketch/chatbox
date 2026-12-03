@@ -1,48 +1,58 @@
 {
-  "title": "A Small Favor",
-  "chat": "Building chat",
+  "title": "The Wrong Applause",
+  "chat": "School parents",
   "subtitle": "Chat Stories",
-  "caption": "Our neighbor offered to return the package anytime. #ChatStories #TextComedy",
+  "caption": "The talent show was over. The applause kept going. #ChatStories #TextComedy",
   "beats": [
     {
-      "speaker": "Alex",
-      "text": "I signed for your package. Come by anytime.",
-      "voice": "am_adam"
+      "speaker": "Teacher",
+      "text": "Whoever left the applause running overnight, please collect it.",
+      "voice": "af_bella",
+      "effect": "surprise"
     },
     {
-      "speaker": "Me",
-      "text": "Thanks! I'll stop by at eight.",
+      "speaker": "Parent",
+      "text": "You mean the speaker in the gym?",
       "voice": "am_michael",
       "outgoing": true
     },
     {
-      "speaker": "Alex",
-      "text": "Eight is a little late.",
-      "voice": "am_adam"
+      "speaker": "Teacher",
+      "text": "No. The speaker's off. The empty chairs are clapping.",
+      "voice": "af_bella"
     },
     {
-      "speaker": "Me",
-      "text": "Seven?",
+      "speaker": "Parent",
+      "text": "Our son did the magic act. Is this his fault?",
       "voice": "am_michael",
-      "outgoing": true,
-      "effect": "bright"
+      "outgoing": true
     },
     {
-      "speaker": "Alex",
-      "text": "Dinner.",
-      "voice": "am_adam"
+      "speaker": "Teacher",
+      "text": "He asked the audience to clap if they wanted an encore.",
+      "voice": "af_bella"
     },
     {
-      "speaker": "Me",
-      "text": "What did you mean by anytime?",
+      "speaker": "Parent",
+      "text": "He fell asleep backstage before he could undo it.",
       "voice": "am_michael",
-      "outgoing": true,
-      "effect": "bright"
+      "outgoing": true
     },
     {
-      "speaker": "Alex",
-      "text": "Right now. I'm blocking the door with it.",
-      "voice": "am_adam",
+      "speaker": "Teacher",
+      "text": "Can you bring him back? The neighbors are complaining.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Parent",
+      "text": "He'll do it for twenty dollars.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Teacher",
+      "text": "The chairs heard that. They've started booing.",
+      "voice": "af_bella",
       "effect": "dry"
     }
   ]

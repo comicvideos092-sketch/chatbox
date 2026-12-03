@@ -1,36 +1,58 @@
 {
-  "title": "An Honest Review",
-  "chat": "Family group",
+  "title": "The Ghost Wants a Receipt",
+  "chat": "Rental support",
   "subtitle": "Chat Stories",
-  "caption": "My mother reviewed the restaurant before eating. #ChatStories #TextComedy",
+  "caption": "The new guest wanted proof the haunting was included. #ChatStories #TextComedy",
   "beats": [
     {
-      "speaker": "Mom",
-      "text": "I've given the restaurant five stars.",
-      "voice": "af_heart"
+      "speaker": "Guest",
+      "text": "The ghost in the bedroom wants an itemized receipt.",
+      "voice": "af_bella",
+      "effect": "surprise"
     },
     {
-      "speaker": "Me",
-      "text": "How was the food?",
+      "speaker": "Host",
+      "text": "That's new. What is she trying to claim?",
       "voice": "am_michael",
       "outgoing": true
     },
     {
-      "speaker": "Mom",
-      "text": "We're still in the car.",
-      "voice": "af_heart"
+      "speaker": "Guest",
+      "text": "She says she makes the bed, rattles chains, and greets every guest.",
+      "voice": "af_bella"
     },
     {
-      "speaker": "Me",
-      "text": "Then what are the stars for?",
+      "speaker": "Host",
+      "text": "Rattling chains is not an expense. Does she have receipts?",
       "voice": "am_michael",
-      "outgoing": true,
-      "effect": "bright"
+      "outgoing": true
     },
     {
-      "speaker": "Mom",
-      "text": "They have a parking spot right out front.",
-      "voice": "af_heart",
+      "speaker": "Guest",
+      "text": "She has a ledger. Apparently, you've owed her since eighteen ninety.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Host",
+      "text": "Tell her I'm willing to settle. How much does she want?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Guest",
+      "text": "Nothing. She wants your login for the booking site.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Host",
+      "text": "Why?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Guest",
+      "text": "She left you one star in eighteen ninety. It still says pending.",
+      "voice": "af_bella",
       "effect": "dry"
     }
   ]

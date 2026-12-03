@@ -1,55 +1,58 @@
 {
-  "title": "The Slide Nobody Would Read",
-  "chat": "Project chat",
+  "title": "The Hotel Has My Voice",
+  "chat": "Hotel reception",
   "subtitle": "Chat Stories",
-  "caption": "The client found the slide they were never supposed to see. #ChatStories #TextComedy",
+  "caption": "The front desk heard the call before I made it. #ChatStories #TextComedy",
   "beats": [
     {
-      "speaker": "Manager",
-      "text": "Why did the client just ask for the second slide? We only sent one.",
+      "speaker": "Front Desk",
+      "text": "Please stop calling reception from beside your bed.",
       "voice": "af_bella",
       "effect": "surprise"
     },
     {
-      "speaker": "Me",
-      "text": "They clicked the tiny arrow in the corner.",
+      "speaker": "Guest",
+      "text": "I'm in the lobby. You are looking right at me.",
       "voice": "am_michael",
       "outgoing": true
     },
     {
-      "speaker": "Manager",
-      "text": "You hid the whole presentation behind an arrow?",
+      "speaker": "Front Desk",
+      "text": "That's why I answered on speaker. Listen to the voice.",
       "voice": "af_bella"
     },
     {
-      "speaker": "Me",
-      "text": "Only the twenty slides you asked me to remove.",
-      "voice": "am_michael",
-      "outgoing": true,
-      "effect": "dry"
-    },
-    {
-      "speaker": "Manager",
-      "text": "Fine. Did they like any of them?",
-      "voice": "af_bella"
-    },
-    {
-      "speaker": "Me",
-      "text": "They loved slide fourteen. They want it on a billboard.",
+      "speaker": "Guest",
+      "text": "That's me. Why am I asking for a bucket of ice?",
       "voice": "am_michael",
       "outgoing": true
     },
     {
-      "speaker": "Manager",
-      "text": "Wait. What was on slide fourteen?",
+      "speaker": "Front Desk",
+      "text": "You made the same call yesterday. Then you asked for a towel.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Guest",
+      "text": "I checked in ten minutes ago. Can you ask what happens next?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Front Desk",
+      "text": "He says you lose the deposit.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Guest",
+      "text": "For what?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Front Desk",
+      "text": "Apparently, you'll try to fix this by unplugging the entire hotel.",
       "voice": "af_bella",
-      "effect": "surprise"
-    },
-    {
-      "speaker": "Me",
-      "text": "Your note that said, 'Nobody is going to read this.'",
-      "voice": "am_michael",
-      "outgoing": true,
       "effect": "dry"
     }
   ]

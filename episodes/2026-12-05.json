@@ -1,35 +1,56 @@
 {
-  "title": "The Bad Influence",
-  "chat": "Dog sitter chat",
+  "title": "Grandma’s Fake Heist",
+  "chat": "Family group",
   "subtitle": "Chat Stories",
-  "caption": "Somebody taught the dog a very useful trick. #ChatStories #TextComedy",
+  "caption": "Grandma had a very specific reason to stage a robbery. #ChatStories #TextComedy",
   "beats": [
     {
-      "speaker": "Sam",
-      "text": "Your dog has learned a new trick.",
-      "voice": "am_fenrir"
+      "speaker": "Grandma",
+      "text": "If the police ask, you all saw me steal the painting.",
+      "voice": "af_bella",
+      "effect": "surprise"
     },
     {
-      "speaker": "Me",
-      "text": "Really? What can he do?",
+      "speaker": "Maya",
+      "text": "The one you donated to the library? Why would you steal it?",
       "voice": "am_michael",
       "outgoing": true
     },
     {
-      "speaker": "Sam",
-      "text": "He sits in front of the treat jar and stares at me.",
-      "voice": "am_fenrir"
+      "speaker": "Grandma",
+      "text": "They hung it upside down. I asked nicely twice.",
+      "voice": "af_bella"
     },
     {
-      "speaker": "Me",
-      "text": "He already knew that.",
+      "speaker": "Leo",
+      "text": "You could have turned it over. Why call the police?",
+      "voice": "af_heart"
+    },
+    {
+      "speaker": "Grandma",
+      "text": "I didn't. The librarian did when I left with it.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Maya",
+      "text": "So you're messaging us from the station?",
       "voice": "am_michael",
       "outgoing": true
     },
     {
-      "speaker": "Sam",
-      "text": "The new part is it works.",
-      "voice": "am_fenrir",
+      "speaker": "Grandma",
+      "text": "No. I'm back at the library with the officer.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Leo",
+      "text": "Is he making you put it back?",
+      "voice": "af_heart"
+    },
+    {
+      "speaker": "Grandma",
+      "text": "He's holding the ladder. He thought it was a boat too.",
+      "voice": "af_bella",
       "effect": "dry"
     }
   ]

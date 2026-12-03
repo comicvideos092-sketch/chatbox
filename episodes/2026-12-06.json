@@ -1,35 +1,58 @@
 {
-  "title": "The Password Hint",
-  "chat": "Roommates",
+  "title": "The Wrong Astronaut",
+  "chat": "Mission control",
   "subtitle": "Chat Stories",
-  "caption": "My roommate takes password hints very literally. #ChatStories #TextComedy",
+  "caption": "Mission control called the only person who could keep a hamster alive. #ChatStories #TextComedy",
   "beats": [
     {
-      "speaker": "Jamie",
-      "text": "What's the Wi-Fi password?",
-      "voice": "af_nicole"
+      "speaker": "Control",
+      "text": "His blood oxygen just dropped. Wake up the commander.",
+      "voice": "af_bella",
+      "effect": "surprise"
     },
     {
-      "speaker": "Me",
-      "text": "It's on the fridge.",
+      "speaker": "Neighbor",
+      "text": "This is Apartment Four. I'm feeding his hamster.",
       "voice": "am_michael",
       "outgoing": true
     },
     {
-      "speaker": "Jamie",
-      "text": "It says \"Buy milk.\"",
-      "voice": "af_nicole"
+      "speaker": "Control",
+      "text": "He put you down as his emergency contact.",
+      "voice": "af_bella"
     },
     {
-      "speaker": "Me",
-      "text": "Wrong note.",
+      "speaker": "Neighbor",
+      "text": "That was for the hamster. Where is he now?",
       "voice": "am_michael",
       "outgoing": true
     },
     {
-      "speaker": "Jamie",
-      "text": "Too late. The milk is here. Now what's the password?",
-      "voice": "af_nicole",
+      "speaker": "Control",
+      "text": "In orbit. We can hear him snoring through his headset.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Neighbor",
+      "text": "Play the sound of a cheese wrapper. That wakes him.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Control",
+      "text": "For the commander?",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Neighbor",
+      "text": "It works on both of them. Where's the alarm coming from?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Control",
+      "text": "Never mind. He put his watch on the hamster to beat your step count.",
+      "voice": "af_bella",
       "effect": "dry"
     }
   ]

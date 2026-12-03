@@ -1,30 +1,58 @@
 {
-  "title": "The Team Player",
-  "chat": "Work chat",
+  "title": "The Elevator Is Going Home",
+  "chat": "Building group",
   "subtitle": "Chat Stories",
-  "caption": "Nobody reads the agenda as closely as the person who wrote it. #ChatStories #TextComedy",
+  "caption": "The elevator pressed a button nobody had seen before. #ChatStories #TextComedy",
   "beats": [
     {
-      "speaker": "Vanessa",
-      "text": "Does anyone have anything to add to the agenda?",
-      "voice": "af_bella"
+      "speaker": "Building Manager",
+      "text": "Whoever pressed Home, please tell me why the elevator is outside.",
+      "voice": "af_bella",
+      "effect": "surprise"
     },
     {
-      "speaker": "Me",
-      "text": "Can we put \"end meeting early\" at the top?",
+      "speaker": "Tenant",
+      "text": "I did. I thought Home meant the ground floor.",
       "voice": "am_michael",
       "outgoing": true
     },
     {
-      "speaker": "Vanessa",
-      "text": "That's usually at the bottom.",
+      "speaker": "Building Manager",
+      "text": "I'm tracking it. It's doing sixty on the motorway.",
       "voice": "af_bella"
     },
     {
-      "speaker": "Me",
-      "text": "That's why we never get to it.",
+      "speaker": "Tenant",
+      "text": "Can we pick up my mum first? She's on floor five.",
       "voice": "am_michael",
-      "outgoing": true,
+      "outgoing": true
+    },
+    {
+      "speaker": "Building Manager",
+      "text": "Your mum is driving. She just paid the toll.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Tenant",
+      "text": "Ask where Home is. She hates driving out of town.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Building Manager",
+      "text": "She says it's the showroom where we bought the elevator.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Tenant",
+      "text": "Why?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Building Manager",
+      "text": "She found the warranty. It expires at five.",
+      "voice": "af_bella",
       "effect": "dry"
     }
   ]

@@ -1,34 +1,57 @@
 {
-  "title": "The Early Bird",
-  "chat": "Friends chat",
+  "title": "My Robot Hired a Lawyer",
+  "chat": "Kitchen group",
   "subtitle": "Chat Stories",
-  "caption": "The friend who needed five minutes was surprisingly specific. #ChatStories #TextComedy",
+  "caption": "The vacuum found something more valuable than spare change. #ChatStories #TextComedy",
   "beats": [
     {
-      "speaker": "Mia",
-      "text": "I need five more minutes.",
-      "voice": "af_bella"
+      "speaker": "Roommate",
+      "text": "The vacuum just messaged me. It wants a lawyer.",
+      "voice": "af_bella",
+      "effect": "surprise"
     },
     {
       "speaker": "Me",
-      "text": "Okay. Are you getting dressed?",
+      "text": "Turn it over and take out the battery.",
       "voice": "am_michael",
       "outgoing": true
     },
     {
-      "speaker": "Mia",
-      "text": "I'm deciding whether to get dressed.",
+      "speaker": "Roommate",
+      "text": "It has your phone. It keeps sending me screenshots.",
       "voice": "af_bella"
     },
     {
       "speaker": "Me",
-      "text": "That's a different five minutes.",
+      "text": "Of what? The map of the apartment?",
       "voice": "am_michael",
       "outgoing": true
     },
     {
-      "speaker": "Mia",
-      "text": "You're right. Give me ten.",
+      "speaker": "Roommate",
+      "text": "Forty-seven coins under the sofa. It calls them unpaid wages.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Me",
+      "text": "Tell it I'll pay if it gives me my phone.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Roommate",
+      "text": "It says it already has a better offer.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Me",
+      "text": "From who?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Roommate",
+      "text": "The fridge. It's paying double to find out where you hide the chocolate.",
       "voice": "af_bella",
       "effect": "dry"
     }
