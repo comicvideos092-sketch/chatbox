@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: ['episodes/*.json', '.github/workflows/chat-stories.yml', 'publish.py']
   schedule:
-    - cron: '15 14 * * *'
+    - cron: '0 9 * * *'
     - cron: '45 16 * * *'
   workflow_dispatch:
     inputs:
@@ -53,7 +53,7 @@ jobs:
           now = datetime.now(ZoneInfo("Europe/Istanbul"))
           event = os.environ["EVENT_NAME"]
           mode = os.environ["INPUT_MODE"]
-          if event == "push" or (event == "schedule" and os.environ["EVENT_CRON"] == "15 14 * * *"):
+          if event == "push" or (event == "schedule" and os.environ["EVENT_CRON"] == "0 9 * * *"):
               mode = "schedule"
           elif event == "schedule":
               mode = "verify"
