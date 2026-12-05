@@ -1,0 +1,55 @@
+{
+  "title": "My Roommate Gave Away Our Couch",
+  "chat": "Apartment 4B",
+  "subtitle": "Chat Stories",
+  "caption": "My roommate found a very fast way to move the couch. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Tess",
+      "text": "Why is a stranger carrying our couch downstairs?",
+      "voice": "af_bella",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Milo",
+      "text": "I listed it for free. You said you hated it.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Tess",
+      "text": "I said I hated MOVING it.",
+      "voice": "af_bella",
+      "outgoing": true,
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Milo",
+      "text": "Well, it's moving.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Tess",
+      "text": "What am I supposed to sit on now?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Milo",
+      "text": "He left us a chair.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Tess",
+      "text": "Why would he leave a chair?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Milo",
+      "text": "He felt bad. I was still sitting on the couch.",
+      "voice": "am_michael",
+      "effect": "dry"
+    }
+  ]
+}
