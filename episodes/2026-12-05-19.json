@@ -1,0 +1,61 @@
+{
+  "title": "Our Friend Escaped Through the Wrong Door",
+  "chat": "Friday crew",
+  "subtitle": "Chat Stories",
+  "caption": "We paid for an escape room. One of us found a shortcut. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Rory",
+      "text": "Did you just escape without us?",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Nina",
+      "text": "Yeah. The door said push.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Rory",
+      "text": "That's the staff door. We still need three keys.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Nina",
+      "text": "Then why did people clap?",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Rory",
+      "text": "That was the next team. They thought you worked here.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Nina",
+      "text": "Someone just asked me for a hint.",
+      "voice": "af_nicole",
+      "effect": "bright"
+    },
+    {
+      "speaker": "Rory",
+      "text": "Come back in.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Nina",
+      "text": "I can't. It locked behind me.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Rory",
+      "text": "Ask them for a hint.",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "dry"
+    }
+  ]
+}
