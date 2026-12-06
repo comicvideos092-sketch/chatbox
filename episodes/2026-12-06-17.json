@@ -1,0 +1,60 @@
+{
+  "title": "The Dog Got the Better Hotel Room",
+  "chat": "Family trip",
+  "subtitle": "Chat Stories",
+  "caption": "Dad said he found us a pet-friendly hotel. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Ellie",
+      "text": "Dad, why is Barry getting his own hotel room?",
+      "voice": "af_bella",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Dad",
+      "text": "He snores.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Ellie",
+      "text": "Barry is a dog.",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Dad",
+      "text": "And your mother likes to sleep.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Mom",
+      "text": "Good news. I got a free upgrade.",
+      "voice": "af_nicole",
+      "effect": "bright"
+    },
+    {
+      "speaker": "Ellie",
+      "text": "Do we get a balcony?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Mom",
+      "text": "Barry does.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Ellie",
+      "text": "What's the view from our room?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Dad",
+      "text": "Barry's balcony.",
+      "voice": "am_michael",
+      "effect": "dry"
+    }
+  ]
+}
