@@ -1,0 +1,61 @@
+{
+  "title": "My Friend Paid Me Back One Cent",
+  "chat": "June & Cal",
+  "subtitle": "Chat Stories",
+  "caption": "That penny came with a very specific note. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "June",
+      "text": "Why did you send me one cent for dinner?",
+      "voice": "af_nicole",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Cal",
+      "text": "Did you see the note?",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "June",
+      "text": "Yeah. It says thanks for letting me treat you.",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Cal",
+      "text": "My mom can see my Venmo.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "June",
+      "text": "Cal, I paid for both of us.",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Cal",
+      "text": "I know. Can you like it anyway?",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "June",
+      "text": "I sent you a request for eighty dollars.",
+      "voice": "af_nicole",
+      "outgoing": true,
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Cal",
+      "text": "Can you make that private?",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "June",
+      "text": "Too late. She liked it.",
+      "voice": "af_nicole",
+      "outgoing": true,
+      "effect": "dry"
+    }
+  ]
+}
