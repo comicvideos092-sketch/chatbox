@@ -1,0 +1,55 @@
+{
+  "title": "My Ex RSVP’d to My Reminder",
+  "chat": "Lena & Owen",
+  "subtitle": "Chat Stories",
+  "caption": "We forgot to unshare exactly one thing. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Lena",
+      "text": "Why did you RSVP yes to 'Don't text Owen'?",
+      "voice": "af_nicole",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Owen",
+      "text": "It showed up on my calendar.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Lena",
+      "text": "Owen. You're the Owen.",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Owen",
+      "text": "I know. I'm being supportive.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Lena",
+      "text": "Wait. Can you see all my reminders?",
+      "voice": "af_nicole",
+      "outgoing": true,
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Owen",
+      "text": "Just the ones on our old shared calendar.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Lena",
+      "text": "Did you get 'Block Owen' too?",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Owen",
+      "text": "Yeah. I clicked maybe.",
+      "voice": "am_michael",
+      "effect": "dry"
+    }
+  ]
+}
