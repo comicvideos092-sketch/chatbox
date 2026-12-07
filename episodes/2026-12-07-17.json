@@ -1,0 +1,67 @@
+{
+  "title": "The Office Plant Got My Desk",
+  "chat": "Office chat",
+  "subtitle": "Chat Stories",
+  "caption": "There’s a new employee of the month. He’s thriving. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Nora",
+      "text": "Why did Kevin get employee of the month?",
+      "voice": "af_bella",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Ben",
+      "text": "He's had a really good quarter.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Nora",
+      "text": "Kevin is the plant by the printer.",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Ben",
+      "text": "You should see how much he's grown.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Nora",
+      "text": "What does he win?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Ben",
+      "text": "A desk by the window.",
+      "voice": "am_michael",
+      "effect": "bright"
+    },
+    {
+      "speaker": "Nora",
+      "text": "That's my desk.",
+      "voice": "af_bella",
+      "outgoing": true,
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Ben",
+      "text": "Yeah. We're swapping you.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Nora",
+      "text": "What if I want sunlight too?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Ben",
+      "text": "You can go outside, Nora.",
+      "voice": "am_michael",
+      "effect": "dry"
+    }
+  ]
+}
