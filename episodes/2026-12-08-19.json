@@ -1,0 +1,66 @@
+{
+  "title": "Book Club Read My Dishwasher Manual",
+  "chat": "Book club",
+  "subtitle": "Chat Stories",
+  "caption": "They finally picked something everyone could finish. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Matt",
+      "text": "Is my dishwasher manual this month's book?",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Leah",
+      "text": "You said you wanted something short.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Matt",
+      "text": "I meant a short novel.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Leah",
+      "text": "Well, the quick cycle is twenty minutes.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Matt",
+      "text": "Wait. Why did everyone highlight page six?",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Leah",
+      "text": "That's the bit about how to load it.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Matt",
+      "text": "You were supposed to discuss the book.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Leah",
+      "text": "We did. It turned into a vote.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Matt",
+      "text": "A vote on what?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Leah",
+      "text": "Whether you should still be allowed to load it.",
+      "voice": "af_nicole",
+      "effect": "dry"
+    }
+  ]
+}
