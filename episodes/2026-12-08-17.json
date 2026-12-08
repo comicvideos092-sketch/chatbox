@@ -1,0 +1,55 @@
+{
+  "title": "My Sister Took Her Driving Test Through a Drive-Through",
+  "chat": "Evan & Jess",
+  "subtitle": "Chat Stories",
+  "caption": "The examiner told her to pull over somewhere safe. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Evan",
+      "text": "Why is there ketchup on your driving test report?",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Jess",
+      "text": "He told me to pull over.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Evan",
+      "text": "Because you'd failed?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Jess",
+      "text": "No. He said stop at the first safe place.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Evan",
+      "text": "Where did you stop?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Jess",
+      "text": "A drive-through. I panicked and ordered.",
+      "voice": "af_bella",
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Evan",
+      "text": "Did the examiner say anything?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Jess",
+      "text": "Yeah. No pickles.",
+      "voice": "af_bella",
+      "effect": "dry"
+    }
+  ]
+}
