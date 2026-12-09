@@ -1,0 +1,55 @@
+{
+  "title": "My First Date Brought Flash Cards",
+  "chat": "Emma & Leo",
+  "subtitle": "Chat Stories",
+  "caption": "We both came prepared for awkward silence. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Emma",
+      "text": "Did you bring flash cards to our date?",
+      "voice": "af_nicole",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Leo",
+      "text": "In case I run out of things to say.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Emma",
+      "text": "What's on the first one?",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Leo",
+      "text": "Ask her about her weekend.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Emma",
+      "text": "You can just ask me.",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Leo",
+      "text": "I did. You said, 'See card two.'",
+      "voice": "am_michael",
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Emma",
+      "text": "Wait. You saw my cards?",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Leo",
+      "text": "Just the one that says, 'If he brings cards, he's a keeper.'",
+      "voice": "am_michael",
+      "effect": "dry"
+    }
+  ]
+}
