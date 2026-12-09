@@ -1,0 +1,66 @@
+{
+  "title": "Mom Signed Up for the Same Talent Show",
+  "chat": "Alex & Sophie",
+  "subtitle": "Chat Stories",
+  "caption": "My sister volunteered me for the family talent show. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Alex",
+      "text": "Why am I on the talent show list?",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Sophie",
+      "text": "You're doing impressions.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Alex",
+      "text": "I don't do impressions.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Sophie",
+      "text": "You do Mom when you think she can't hear you.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Alex",
+      "text": "I do that in front of you. That's it.",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Sophie",
+      "text": "She heard you from the kitchen.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Alex",
+      "text": "Great. Is she watching tonight?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Sophie",
+      "text": "No. She signed up too.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Alex",
+      "text": "What's her act?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Sophie",
+      "text": "You, thinking she can't hear you.",
+      "voice": "af_bella",
+      "effect": "dry"
+    }
+  ]
+}
