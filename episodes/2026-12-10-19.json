@@ -1,0 +1,55 @@
+{
+  "title": "My Best Friend Copied My Tattoo",
+  "chat": "Zoe & Maya",
+  "subtitle": "Chat Stories",
+  "caption": "She wanted us to get matching stars. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Zoe",
+      "text": "Why did your tattoo artist ask about my wrist?",
+      "voice": "af_nicole",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Maya",
+      "text": "I wanted the same little star you have.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Zoe",
+      "text": "I don't have a little star.",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Maya",
+      "text": "You did on Friday. I showed her a photo.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Zoe",
+      "text": "Maya. That was the stamp from the club.",
+      "voice": "af_nicole",
+      "outgoing": true,
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Maya",
+      "text": "Oh.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Zoe",
+      "text": "Please tell me it washes off.",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Maya",
+      "text": "Yours does.",
+      "voice": "af_bella",
+      "effect": "dry"
+    }
+  ]
+}
