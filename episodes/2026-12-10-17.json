@@ -1,0 +1,61 @@
+{
+  "title": "My Roommate Locked Up the Milk",
+  "chat": "Apartment 3B",
+  "subtitle": "Chat Stories",
+  "caption": "Someone keeps finishing the milk before breakfast. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Ivy",
+      "text": "Why is the milk in a lockbox?",
+      "voice": "af_bella",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Max",
+      "text": "Somebody keeps drinking it at night.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Ivy",
+      "text": "There are two people in this apartment.",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Max",
+      "text": "Yeah. I owe you an apology.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Ivy",
+      "text": "You caught yourself?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Max",
+      "text": "On the kitchen camera. Three a.m. Cereal. Eyes closed.",
+      "voice": "am_michael",
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Ivy",
+      "text": "Did you use a bowl this time?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Max",
+      "text": "What do you mean, this time?",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Ivy",
+      "text": "Last time you used the colander.",
+      "voice": "af_bella",
+      "outgoing": true,
+      "effect": "dry"
+    }
+  ]
+}
