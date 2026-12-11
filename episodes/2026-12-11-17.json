@@ -1,0 +1,66 @@
+{
+  "title": "Grandma Hired Me as Her Interpreter",
+  "chat": "Family chat",
+  "subtitle": "Chat Stories",
+  "caption": "Grandma said my eighth-grade French would come in handy. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Lucy",
+      "text": "Why did you tell Grandma I speak French?",
+      "voice": "af_bella",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Ben",
+      "text": "You got an A.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Lucy",
+      "text": "In eighth grade, Ben.",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Gran",
+      "text": "Good enough. I need you at dinner.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Lucy",
+      "text": "Wait. Who am I translating for?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Gran",
+      "text": "Me and Daniel. We've been flirting for six months.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Lucy",
+      "text": "In French?",
+      "voice": "af_bella",
+      "outgoing": true,
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Gran",
+      "text": "Of course.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Lucy",
+      "text": "Then what do you need me for?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Gran",
+      "text": "I can flirt. I can't order the soup.",
+      "voice": "af_nicole",
+      "effect": "dry"
+    }
+  ]
+}
