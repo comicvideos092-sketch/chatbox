@@ -1,0 +1,54 @@
+{
+  "title": "Our Trivia Team Brought a History Teacher",
+  "chat": "Trivia night",
+  "subtitle": "Chat Stories",
+  "caption": "We thought she was there to help us win. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Tess",
+      "text": "Who's Mrs. Patel on the trivia team?",
+      "voice": "af_nicole",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Sam",
+      "text": "Nate's old history teacher.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Tess",
+      "text": "Great. She can take the history round.",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Sam",
+      "text": "She said she'd come if she could sit next to Nate.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Nate",
+      "text": "Why me?",
+      "voice": "am_adam"
+    },
+    {
+      "speaker": "Sam",
+      "text": "You write 'Rome' for anything before nineteen hundred.",
+      "voice": "am_michael",
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Nate",
+      "text": "What if it actually is Rome?",
+      "voice": "am_adam"
+    },
+    {
+      "speaker": "Tess",
+      "text": "She says you'll have to show your work.",
+      "voice": "af_nicole",
+      "outgoing": true,
+      "effect": "dry"
+    }
+  ]
+}
