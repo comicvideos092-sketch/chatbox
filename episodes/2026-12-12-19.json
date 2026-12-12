@@ -1,0 +1,61 @@
+{
+  "title": "My Ex Asked for My Secret Pasta Recipe",
+  "chat": "Rae & Jack",
+  "subtitle": "Chat Stories",
+  "caption": "He remembered my pasta better than I expected. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Rae",
+      "text": "Why do you need my pasta recipe at eleven?",
+      "voice": "af_nicole",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Jack",
+      "text": "I'm cooking for someone tomorrow.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Rae",
+      "text": "The pasta you said had too much garlic?",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Jack",
+      "text": "No. The red one you made on Sundays.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Rae",
+      "text": "Oh. Open a jar and add black pepper.",
+      "voice": "af_nicole",
+      "outgoing": true,
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Jack",
+      "text": "Wait. You used a jar?",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Rae",
+      "text": "Every Sunday.",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Jack",
+      "text": "Then why did you need an hour alone in the kitchen?",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Rae",
+      "text": "I ate mine first. In peace.",
+      "voice": "af_nicole",
+      "outgoing": true,
+      "effect": "dry"
+    }
+  ]
+}
