@@ -1,0 +1,55 @@
+{
+  "title": "A Snowman Took My Parking Spot",
+  "chat": "Building chat",
+  "subtitle": "Chat Stories",
+  "caption": "My neighbor saved my spot. The kids had other plans. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Claire",
+      "text": "Can you move the snowman out of my parking spot?",
+      "voice": "af_bella",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Dan",
+      "text": "I put him there to save it for you.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Claire",
+      "text": "Thanks. I'm home now.",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Dan",
+      "text": "The kids named him while you were gone.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Claire",
+      "text": "Can they move him?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Dan",
+      "text": "They're making him a parking permit.",
+      "voice": "am_michael",
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Claire",
+      "text": "Fine. I'll park in your spot.",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Dan",
+      "text": "Please don't. They're building his wife.",
+      "voice": "am_michael",
+      "effect": "dry"
+    }
+  ]
+}
