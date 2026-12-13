@@ -1,0 +1,55 @@
+{
+  "title": "My Wedding Toast Had a Table of Contents",
+  "chat": "Tess & Jamie",
+  "subtitle": "Chat Stories",
+  "caption": "I asked the bride to help me trim my speech. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Tess",
+      "text": "Why does my wedding toast have a table of contents?",
+      "voice": "af_nicole",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Jamie",
+      "text": "You asked me to make it easier to follow.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Tess",
+      "text": "You could've just cut a few lines.",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Jamie",
+      "text": "I cut the first seven pages.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Tess",
+      "text": "That was the story of how you two met.",
+      "voice": "af_nicole",
+      "outgoing": true,
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Jamie",
+      "text": "We met in line for coffee.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Tess",
+      "text": "I was setting the scene.",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Jamie",
+      "text": "You started with the invention of coffee.",
+      "voice": "af_bella",
+      "effect": "dry"
+    }
+  ]
+}
