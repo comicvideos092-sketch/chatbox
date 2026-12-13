@@ -1,0 +1,66 @@
+{
+  "title": "Mom Drew Her Own Name in Secret Santa",
+  "chat": "Erin & Luke",
+  "subtitle": "Chat Stories",
+  "caption": "Mom had a plan for this year's gift exchange. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Erin",
+      "text": "Why did Mom put her own name back in the bowl?",
+      "voice": "af_bella",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Luke",
+      "text": "She drew herself.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Erin",
+      "text": "Did she pick again?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Luke",
+      "text": "Yep. She drew herself again.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Erin",
+      "text": "How many names are in that bowl?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Luke",
+      "text": "One. I just checked.",
+      "voice": "am_michael",
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Erin",
+      "text": "Why go to all that trouble?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Luke",
+      "text": "She wants one gift she doesn't have to return.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Erin",
+      "text": "I got her slippers last year.",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Luke",
+      "text": "She wore them to the returns desk.",
+      "voice": "am_michael",
+      "effect": "dry"
+    }
+  ]
+}
