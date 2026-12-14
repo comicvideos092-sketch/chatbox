@@ -1,0 +1,55 @@
+{
+  "title": "We Made a Group Chat for a Silent Retreat",
+  "chat": "Silent retreat",
+  "subtitle": "Chat Stories",
+  "caption": "We lasted ten minutes before we needed a group chat. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Lena",
+      "text": "Why is there a group chat for our silent retreat?",
+      "voice": "af_bella",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Maya",
+      "text": "In case of emergencies.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Lena",
+      "text": "We've been here ten minutes. There are eighty messages.",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Maya",
+      "text": "Mostly about who broke the silence first.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Lena",
+      "text": "Who was it?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Maya",
+      "text": "The instructor. He said no phones.",
+      "voice": "af_nicole",
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Lena",
+      "text": "Is that why he keeps walking over?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Maya",
+      "text": "No. He wants us to add him.",
+      "voice": "af_nicole",
+      "effect": "dry"
+    }
+  ]
+}
