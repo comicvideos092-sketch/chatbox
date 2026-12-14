@@ -1,0 +1,61 @@
+{
+  "title": "My Brother Booked Me His Usual Haircut",
+  "chat": "Max & Eli",
+  "subtitle": "Chat Stories",
+  "caption": "He left out one detail about his usual haircut. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Max",
+      "text": "Why did your barber ask if I still want a lightning bolt?",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Eli",
+      "text": "I booked you under my name.",
+      "voice": "am_adam"
+    },
+    {
+      "speaker": "Max",
+      "text": "Did you tell him to give me the usual?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Eli",
+      "text": "Yeah. Why?",
+      "voice": "am_adam"
+    },
+    {
+      "speaker": "Max",
+      "text": "When did you last come here?",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Eli",
+      "text": "Sixth grade. Wait. Did he already start?",
+      "voice": "am_adam",
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Max",
+      "text": "He's done one side.",
+      "voice": "am_michael",
+      "outgoing": true
+    },
+    {
+      "speaker": "Eli",
+      "text": "Tell him to stop.",
+      "voice": "am_adam"
+    },
+    {
+      "speaker": "Max",
+      "text": "He gave me a lollipop. I'm letting him finish.",
+      "voice": "am_michael",
+      "outgoing": true,
+      "effect": "dry"
+    }
+  ]
+}
