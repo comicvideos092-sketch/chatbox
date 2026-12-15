@@ -1,0 +1,61 @@
+{
+  "title": "My Roommate Booked the Bathroom for an Interview",
+  "chat": "Apartment 2B",
+  "subtitle": "Chat Stories",
+  "caption": "My roommate found the best lighting in the apartment. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Iris",
+      "text": "Why does the bathroom door say 'Reserved until nine'?",
+      "voice": "af_bella",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Dan",
+      "text": "I've got a job interview.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Iris",
+      "text": "In the bathroom?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Dan",
+      "text": "The light's better. I look employed in here.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Iris",
+      "text": "Can I at least get my toothbrush?",
+      "voice": "af_bella",
+      "outgoing": true,
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Dan",
+      "text": "Too late. They're about to let me in.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Iris",
+      "text": "What's the job?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Dan",
+      "text": "It's remote. I'd work from home.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Iris",
+      "text": "Ask if they'll pay for a second bathroom.",
+      "voice": "af_bella",
+      "outgoing": true,
+      "effect": "dry"
+    }
+  ]
+}
