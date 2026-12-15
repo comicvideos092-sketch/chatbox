@@ -1,0 +1,55 @@
+{
+  "title": "My Friend Practiced a Breakup on Me",
+  "chat": "Sasha & Jules",
+  "subtitle": "Chat Stories",
+  "caption": "My friend wanted to rehearse a difficult conversation. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Sasha",
+      "text": "Why did you text me 'I think we should see other people'?",
+      "voice": "af_nicole",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Jules",
+      "text": "I'm practicing for Nick.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Sasha",
+      "text": "You scared me for a second.",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Jules",
+      "text": "Okay. Pretend you're him.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Sasha",
+      "text": "Fine. Can I have my hoodie back?",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Jules",
+      "text": "No. Try asking me something else.",
+      "voice": "af_bella",
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Sasha",
+      "text": "Wait. Are you wearing his hoodie right now?",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Jules",
+      "text": "No. This one's yours.",
+      "voice": "af_bella",
+      "effect": "dry"
+    }
+  ]
+}
