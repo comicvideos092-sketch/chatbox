@@ -1,0 +1,66 @@
+{
+  "title": "Dad Turned My Airport Pickup Into a Search Party",
+  "chat": "Owen & Dad",
+  "subtitle": "Chat Stories",
+  "caption": "Dad made a sign for arrivals. He added one word too many. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Owen",
+      "text": "Dad, why are strangers shouting my name at baggage claim?",
+      "voice": "am_adam",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Dad",
+      "text": "I made you a sign.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Owen",
+      "text": "Okay. What does it say?",
+      "voice": "am_adam",
+      "outgoing": true
+    },
+    {
+      "speaker": "Dad",
+      "text": "Missing. Owen Miller.",
+      "voice": "am_michael",
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Owen",
+      "text": "I was on a plane. I'm right here.",
+      "voice": "am_adam",
+      "outgoing": true
+    },
+    {
+      "speaker": "Dad",
+      "text": "Great. I'll tell the woman at the coffee stand.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Owen",
+      "text": "Why does she need to know?",
+      "voice": "am_adam",
+      "outgoing": true
+    },
+    {
+      "speaker": "Dad",
+      "text": "She's in charge of Terminal Two.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Owen",
+      "text": "Can we just go?",
+      "voice": "am_adam",
+      "outgoing": true
+    },
+    {
+      "speaker": "Dad",
+      "text": "She says you have to call your mother first.",
+      "voice": "am_michael",
+      "effect": "dry"
+    }
+  ]
+}
