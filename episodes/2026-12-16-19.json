@@ -1,0 +1,61 @@
+{
+  "title": "My Coworker Replied to My Out-of-Office",
+  "chat": "Nina & Greg",
+  "subtitle": "Chat Stories",
+  "caption": "I set one boundary before going on vacation. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Nina",
+      "text": "Did you just reply 'Get well soon' to my out-of-office?",
+      "voice": "af_nicole",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Greg",
+      "text": "You said you'd be unavailable for a week.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Nina",
+      "text": "I'm on vacation.",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Greg",
+      "text": "Oh, good. I was worried.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Nina",
+      "text": "That's actually really sweet.",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Greg",
+      "text": "So can you take a look at the spreadsheet?",
+      "voice": "am_michael",
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Nina",
+      "text": "Which one?",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Greg",
+      "text": "The one I attached to 'Get well soon.'",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Nina",
+      "text": "I've taken a turn for the worse.",
+      "voice": "af_nicole",
+      "outgoing": true,
+      "effect": "dry"
+    }
+  ]
+}
