@@ -1,0 +1,55 @@
+{
+  "title": "My Sister Turned My Bedroom Into a Museum",
+  "chat": "Ella & Rose",
+  "subtitle": "Chat Stories",
+  "caption": "My sister gave the kids a tour of my childhood bedroom. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Ella",
+      "text": "Why is there a rope across my old bedroom?",
+      "voice": "af_bella",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Rose",
+      "text": "The kids wanted to see where you grew up.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Ella",
+      "text": "You could've just shown them the room.",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Rose",
+      "text": "I did. Then they started touching the exhibits.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Ella",
+      "text": "Rose, what exhibits?",
+      "voice": "af_bella",
+      "outgoing": true,
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Rose",
+      "text": "One of them found your old flip phone.",
+      "voice": "af_nicole"
+    },
+    {
+      "speaker": "Ella",
+      "text": "Did it turn on?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Rose",
+      "text": "No. They asked if you had to wind it.",
+      "voice": "af_nicole",
+      "effect": "dry"
+    }
+  ]
+}
