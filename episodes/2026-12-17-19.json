@@ -1,0 +1,66 @@
+{
+  "title": "My Friend Started With the Sequel",
+  "chat": "Movie night",
+  "subtitle": "Chat Stories",
+  "caption": "We hit play at the same time. That was the easy part. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Bea",
+      "text": "Are you crying at the wedding scene too?",
+      "voice": "af_nicole",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Sam",
+      "text": "What wedding? I just got to the funeral.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Bea",
+      "text": "It's been twenty minutes. Nobody's dead.",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Sam",
+      "text": "Wait. Did you click the one with a two?",
+      "voice": "am_michael",
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Bea",
+      "text": "No. We're watching the first one.",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Sam",
+      "text": "Oh. That explains the recap.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Bea",
+      "text": "Please tell me it didn't spoil anything.",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Sam",
+      "text": "Is the dad at your wedding?",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Bea",
+      "text": "Yeah. He's dancing.",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Sam",
+      "text": "Tell him to pace himself.",
+      "voice": "am_michael",
+      "effect": "dry"
+    }
+  ]
+}
