@@ -1,0 +1,55 @@
+{
+  "title": "My Neighbor’s Cat Works From My House",
+  "chat": "Ava & Ben",
+  "subtitle": "Chat Stories",
+  "caption": "Our neighbor's cat keeps remarkably regular hours. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Ava",
+      "text": "Why does your cat show up here at nine every morning?",
+      "voice": "af_bella",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Ben",
+      "text": "That's when I start work.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Ava",
+      "text": "I'm working too.",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Ben",
+      "text": "Yeah, but you let him sit in the meeting.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Ava",
+      "text": "Wait. Does he go straight home after?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Ben",
+      "text": "No. Linda next door gives him lunch.",
+      "voice": "am_michael",
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Ava",
+      "text": "Does he do anything at your place?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Ben",
+      "text": "He sleeps. Apparently work is exhausting.",
+      "voice": "am_michael",
+      "effect": "dry"
+    }
+  ]
+}
