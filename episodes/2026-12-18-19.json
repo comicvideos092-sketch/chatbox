@@ -1,0 +1,55 @@
+{
+  "title": "My Best Friend Bought Me a Sympathy Card",
+  "chat": "Nora & Liv",
+  "subtitle": "Chat Stories",
+  "caption": "My best friend found a card for my birthday. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Nora",
+      "text": "Did you get me a sympathy card for my birthday?",
+      "voice": "af_nicole",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Liv",
+      "text": "They'd run out of birthday cards.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Nora",
+      "text": "You could've crossed out the sad part.",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Liv",
+      "text": "I wrote happy birthday at the bottom.",
+      "voice": "af_bella"
+    },
+    {
+      "speaker": "Nora",
+      "text": "It still says sorry for your loss.",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Liv",
+      "text": "Well, you're turning thirty.",
+      "voice": "af_bella",
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Nora",
+      "text": "I'm twenty-nine.",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Liv",
+      "text": "Good. Give it back. I'll save it.",
+      "voice": "af_bella",
+      "effect": "dry"
+    }
+  ]
+}
