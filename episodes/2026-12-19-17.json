@@ -1,0 +1,55 @@
+{
+  "title": "Dad Bid on His Own Lamp",
+  "chat": "Mia & Dad",
+  "subtitle": "Chat Stories",
+  "caption": "Dad tried to help Mom get a better price for the lamp. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Mia",
+      "text": "Dad, are you bidding on our own lamp?",
+      "voice": "af_bella",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Dad",
+      "text": "Just trying to drive the price up.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Mia",
+      "text": "Didn't Mom tell you to sell it?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Dad",
+      "text": "Yeah. She made me start at five bucks.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Mia",
+      "text": "It's at forty now. Who else is bidding?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Dad",
+      "text": "Nobody. The auction just ended.",
+      "voice": "am_michael",
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Mia",
+      "text": "Did Mom see that you won?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Dad",
+      "text": "Yep. She says I have to collect it by six.",
+      "voice": "am_michael",
+      "effect": "dry"
+    }
+  ]
+}
