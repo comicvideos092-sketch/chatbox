@@ -1,0 +1,55 @@
+{
+  "title": "My Friend Told the Bowling Alley We Were Good",
+  "chat": "Lane six",
+  "subtitle": "Chat Stories",
+  "caption": "My friend and I had very different ideas of what counted as practice. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Liv",
+      "text": "Why did you tell them we bowl every week?",
+      "voice": "af_nicole",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Cal",
+      "text": "We do. Tuesday nights.",
+      "voice": "am_adam"
+    },
+    {
+      "speaker": "Liv",
+      "text": "On the couch, Cal. That's a video game.",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Cal",
+      "text": "You didn't say they were putting us next to a league.",
+      "voice": "am_adam"
+    },
+    {
+      "speaker": "Liv",
+      "text": "Can you ask if we can switch lanes?",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Cal",
+      "text": "I did. They said to finish warming up.",
+      "voice": "am_adam",
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Liv",
+      "text": "Did you tell them we're already playing?",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Cal",
+      "text": "Yeah. That's when the bumpers came up.",
+      "voice": "am_adam",
+      "effect": "dry"
+    }
+  ]
+}
