@@ -51,14 +51,8 @@
       "voice": "am_michael"
     },
     {
-      "speaker": "Zoe",
-      "text": "Did she tell her it was overdue?",
-      "voice": "af_bella",
-      "outgoing": true
-    },
-    {
       "speaker": "Ben",
-      "text": "No. She said there's no rush.",
+      "text": "She lent it to the neighbor. Said there's no rush.",
       "voice": "am_michael",
       "effect": "dry"
     }
