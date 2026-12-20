@@ -1,0 +1,152 @@
+name: Rapor - read-only publication audit
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/rapor-readonly.yml']
+  schedule:
+    - cron: '10 14 * * *'
+    - cron: '10 16 * * *'
+    - cron: '20 20 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: Istanbul report date (YYYY-MM-DD); blank is today
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: rapor-readonly
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install cloudinary
+      - name: Read publication receipts only
+        env:
+          REPORT_DATE: ${{ inputs.date }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY || secrets.BUFFER_ACCESS_TOKEN || secrets.BUFFER_TOKEN }}
+          BUFFER_ACCOUNT_EMAIL: ${{ vars.BUFFER_ACCOUNT_EMAIL || secrets.BUFFER_ACCOUNT_EMAIL }}
+          BUFFER_ORGANIZATION_ID: ${{ vars.BUFFER_ORGANIZATION_ID || secrets.BUFFER_ORGANIZATION_ID }}
+        run: |
+          python - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          from datetime import date, datetime, timezone
+          from zoneinfo import ZoneInfo
+          from urllib.parse import urlsplit, parse_qs
+          Z = ZoneInfo("Europe/Istanbul")
+          now = datetime.now(Z)
+          day = date.fromisoformat(os.environ.get("REPORT_DATE") or now.date().isoformat())
+          rows = []
+          def stamp(value):
+              if not value:
+                  return None
+              return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(Z)
+          def target(hour):
+              return datetime(day.year, day.month, day.day, hour, tzinfo=Z)
+          def read(path):
+              p = Path(path)
+              return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+          def public_url(value):
+              if not value:
+                  return None
+              p = urlsplit(value)
+              domain = p.hostname or ""
+              allowed = ("instagram.com", "tiktok.com", "facebook.com", "fb.watch", "youtube.com", "youtu.be")
+              if p.scheme != "https" or not any(domain == d or domain.endswith("." + d) for d in allowed):
+                  return None
+              suffix = ""
+              if domain.endswith("youtube.com") and p.path == "/watch":
+                  v = parse_qs(p.query).get("v", [""])[0]
+                  if re.fullmatch(r"[A-Za-z0-9_-]{11}", v):
+                      suffix = "?v=" + v
+              return "https://" + domain + p.path + suffix
+          def add(title, fmt, production, service, due, status, source, record=None, reason=None):
+              r = record or {}
+              row = {"date": str(day), "content": title, "format": fmt, "production": production,
+                     "platform": service, "planned_at": due.isoformat(), "status": status,
+                     "actual_at": stamp(r.get("sentAt")).isoformat() if r.get("sentAt") else None,
+                     "provider_status": r.get("status"), "post_id": r.get("id"), "url": public_url(r.get("externalLink")),
+                     "source": source, "reason": reason, "observed_at": now.isoformat()}
+              rows.append(row)
+              print("RAPOR_ROW " + json.dumps(row, ensure_ascii=False), flush=True)
+          def buffer_audit(title, fmt, prod, service, due, caption, posts, source="Buffer"):
+              args = (title, fmt, prod, service, due)
+              if posts is None:
+                  return add(*args, "unavailable", source, reason="API_or_channel_unavailable")
+              if not caption:
+                  return add(*args, "unavailable", source, reason="content_manifest_missing")
+              exact = []
+              for r in posts:
+                  if r.get("text") != caption or r.get("status") == "draft":
+                      continue
+                  when = stamp(r.get("dueAt"))
+                  if when and when.date() == day:
+                      exact.append(r)
+              same = [r for r in exact if stamp(r.get("dueAt")) == due]
+              if len(same) > 1 or (len(exact) > 1 and same):
+                  return add(*args, "ambiguous", source, reason="multiple_matching_posts")
+              if not same:
+                  if len(exact) == 1:
+                      return add(*args, "time_mismatch", source, exact[0], "different_due_time")
+                  return add(*args, "missing", source, reason="no_matching_post")
+              r = same[0]
+              st = r.get("status")
+              if st == "sent":
+                  state = "published"
+              elif st in ("error", "failed"):
+                  state = "failed"
+              elif st == "scheduled" and now < due:
+                  state = "scheduled"
+              elif st in ("scheduled", "sending", "pending"):
+                  state = "not_confirmed" if now >= due else "pending"
+              else:
+                  state = "not_confirmed"
+              return add(*args, state, source, r, "provider_reported_error" if st in ("error", "failed") or r.get("error") else None)
+          import publish as p
+          try:
+              org, channels = p.resolve_channels()
+          except Exception:
+              org, channels = None, {}
+          # Same read-only date filtering as the existing Chat Stories publisher.
+          query = """query Slot($organization: OrganizationId!, $channel: ChannelId!, $due: DateTime!) {
+            posts(first: 20, input: {organizationId:$organization, filter:{
+              channelIds:[$channel], dueAt:{start:$due,end:$due}
+            }}) { edges { node { id text dueAt status sentAt externalLink error { message } } } pageInfo { hasNextPage } }
+          }"""
+          for hour in (17,19):
+              try:
+                  episode = read(f"episodes/{day}-{hour}.json")
+              except Exception:
+                  episode = {}
+              due = target(hour)
+              for service in p.TARGETS:
+                  found = None
+                  if service in channels:
+                      try:
+                          result = p.graphql(query, {"organization": org, "channel": channels[service], "due": due.astimezone(timezone.utc).isoformat()})["posts"]
+                          if not result["pageInfo"]["hasNextPage"]:
+                              found = [edge["node"] for edge in result["edges"]]
+                      except Exception:
+                          pass
+                  buffer_audit(episode.get("title") or f"Chat Stories {hour}:00", "video", "cloud", service, due, episode.get("caption"), found)
+          report = {"schema": 1, "repository": os.environ.get("GITHUB_REPOSITORY"), "run_id": os.environ.get("GITHUB_RUN_ID"),
+                    "date": str(day), "observed_at": now.isoformat(), "rows": rows,
+                    "production_note": "Production location is the configured workflow, not physical execution attestation."}
+          Path("rapor.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+          print("RAPOR_META " + json.dumps({k: v for k, v in report.items() if k != "rows"}, ensure_ascii=False), flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rapor-json
+          path: rapor.json
+          retention-days: 30
