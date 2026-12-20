@@ -1,0 +1,66 @@
+{
+  "title": "My Brother Borrowed a Cake Pan on My Library Card",
+  "chat": "Zoe & Ben",
+  "subtitle": "Chat Stories",
+  "caption": "Apparently the library lends more than books. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Zoe",
+      "text": "Why does the library say I owe them a cake pan?",
+      "voice": "af_bella",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Ben",
+      "text": "I borrowed it to make Mom's birthday cake.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Zoe",
+      "text": "On my card?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Ben",
+      "text": "You said I could use it.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Zoe",
+      "text": "Okay. Where's the pan now?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Ben",
+      "text": "Mom kept it. She thought it was part of the gift.",
+      "voice": "am_michael",
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Zoe",
+      "text": "Can you ask for it back?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Ben",
+      "text": "She just lent it to the neighbor.",
+      "voice": "am_michael"
+    },
+    {
+      "speaker": "Zoe",
+      "text": "Did she tell her it was overdue?",
+      "voice": "af_bella",
+      "outgoing": true
+    },
+    {
+      "speaker": "Ben",
+      "text": "No. She said there's no rush.",
+      "voice": "am_michael",
+      "effect": "dry"
+    }
+  ]
+}
