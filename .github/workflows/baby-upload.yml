@@ -1,0 +1,44 @@
+name: Baby video direct upload
+run-name: Client upload forms ${{ inputs.request_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        required: true
+        type: string
+      clip_ids:
+        required: true
+        type: string
+      client_public:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  forms:
+    if: github.ref == 'refs/heads/main' && github.actor == 'woodartcrafts'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install cloudinary==1.44.1 cryptography
+      - name: Authorize only the requested new Cloudinary objects
+        env:
+          CLIP_IDS: ${{ inputs.clip_ids }}
+          CLIENT_PUBLIC: ${{ inputs.client_public }}
+          CLOUDINARY_URL: ${{ secrets.CLOUDINARY_URL }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME || secrets.CLOUDINARY_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY || secrets.CLOUDINARY_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET || secrets.CLOUDINARY_SECRET }}
+        run: python direct_upload.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: client-forms
+          path: upload-forms.json
+          if-no-files-found: error
+          retention-days: 1

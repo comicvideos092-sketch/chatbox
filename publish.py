@@ -1,6 +1,9 @@
-"""Queue a Chat Stories episode on the three authorized channels."""
+"""Queue quality-checked baby clips on the original Buffer channels."""
 
 import argparse
+import re
+from datetime import timedelta
+from direct_upload import configure, object_id
 import hashlib
 import json
 import os
@@ -53,7 +56,7 @@ def resolve_channels():
     expected_email_hash = (sha256_email(expected_email) if expected_email else
                            "02ff6356b7638f1a308af3dd7b6935b0ce07d849fce2fc492eb3133d7c287684")
     if not account or sha256_email(account["email"]) != expected_email_hash:
-        raise RuntimeError("The Buffer key does not belong to the configured Chat Stories account.")
+        raise RuntimeError("The Buffer key does not belong to the configured publishing account.")
     requested_org = setting("BUFFER_ORGANIZATION_ID")
     candidates = []
     missing = set(TARGETS)
@@ -85,40 +88,6 @@ def resolve_channels():
         raise RuntimeError(f"Could not resolve one active channel per service: {detail}.")
     return candidates[0]
 
-def upload_video(video, slot):
-    raw_url = os.environ.pop("CLOUDINARY_URL", "").strip().strip("'\"")
-    cloud_url = raw_url.removeprefix("CLOUDINARY_URL=").strip().strip("'\"")
-    cloud, key, secret = (setting(f"CLOUDINARY_{n}").strip() for n in ("CLOUD_NAME","API_KEY","API_SECRET"))
-    if not all((cloud,key,secret)) and not cloud_url.startswith("cloudinary://"):
-        raise RuntimeError("Cloudinary needs a cloudinary:// URL or the three separate Actions secrets.")
-    if not all((cloud,key,secret)):
-        os.environ["CLOUDINARY_URL"] = cloud_url
-    try:
-        import cloudinary
-        import cloudinary.uploader
-    except ValueError:
-        raise RuntimeError("The Cloudinary credentials URL is malformed.") from None
-    if all((cloud,key,secret)):
-        cloudinary.config(cloud_name=cloud, api_key=key, api_secret=secret, secure=True)
-    digest = hashlib.sha256(video.read_bytes()).hexdigest()[:16]
-    try:
-        uploaded = cloudinary.uploader.upload(
-            str(video), resource_type="video", public_id=f"chat-stories/{slot}-{digest}", overwrite=False,
-            timeout=90,
-        )
-    except Exception as error:
-        raise RuntimeError(f"Cloudinary upload failed ({type(error).__name__}).") from None
-    url = uploaded.get("secure_url", "")
-    if urlsplit(url).scheme != "https" or not url.endswith(".mp4"):
-        raise RuntimeError("Cloudinary did not return a public HTTPS MP4 URL.")
-    try:
-        with urlopen(Request(url, method="HEAD"), timeout=15) as response:
-            if response.headers.get_content_type() != "video/mp4":
-                raise RuntimeError("The Cloudinary URL does not serve an MP4.")
-    except URLError:
-        raise RuntimeError("Buffer cannot be given an unreachable Cloudinary URL.") from None
-    return url
-
 def items_at_slot(org, channel, due):
     result = graphql("""
         query Slot($organization: OrganizationId!, $channel: ChannelId!, $due: DateTime!) {
@@ -139,7 +108,7 @@ def schedule(channel, service, due, episode, video_url):
     metadata = {
         "instagram":{"type":"reel","shouldShareToFeed":True,"isAiGenerated":True},
         "tiktok":{"isAiGenerated":True},
-        "youtube":{"type":"short","title":title,"categoryId":"23","privacy":"public",
+        "youtube":{"type":"short","title":title,"categoryId":"22","privacy":"public",
                    "madeForKids":False,"isAiGenerated":True},
     }
     video = {"url":video_url}
@@ -165,87 +134,109 @@ def schedule(channel, service, due, episode, video_url):
         raise RuntimeError("Buffer returned a different publication time.")
     return post
 
-def reschedule(post_id, due):
-    result = graphql("""
-        mutation MoveEpisode($input: EditPostInput!) {
-          editPost(input:$input) {
-            ... on PostActionSuccess { post { id dueAt status } }
-            ... on MutationError { message }
-          }
-        }
-    """, {"input":{"id":post_id,"dueAt":due,"mode":"customScheduled","schedulingType":"automatic"}},
-        mutation=True)["editPost"]
-    post = result.get("post")
-    if not post:
-        raise RuntimeError(f"Buffer rejected the new time: {result.get('message','no receipt returned')}")
-    if datetime.fromisoformat(post["dueAt"]) != datetime.fromisoformat(due) or post["status"] != "scheduled":
-        raise RuntimeError("Buffer did not confirm a scheduled post at 19:00.")
-    return post
+def source_url(digest):
+    cfg = configure()
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", cfg.cloud_name):
+        raise ValueError("Cloudinary account unavailable")
+    url=f"https://res.cloudinary.com/{cfg.cloud_name}/video/upload/v1/{object_id(digest)}.mp4"
+    try:
+        with urlopen(url,timeout=60) as response:
+            if response.headers.get_content_type() != "video/mp4":
+                raise ValueError("Unexpected media type")
+            body=response.read(30_000_001)
+            if len(body)>30_000_000 or hashlib.sha256(body).hexdigest()!=digest:
+                raise ValueError("The original MP4 could not be verified")
+    except URLError:
+        raise RuntimeError("Cloudinary video is not ready") from None
+    return url
+
+def read_day(day):
+    marker=json.loads(Path(f'babies/{day}.json').read_text())
+    if marker!={"date":str(day),"kind":"baby-v1","hours":[17,19]}:
+        raise ValueError('No valid baby publication manifest')
+    plan={}
+    for hour in (17,19):
+        e=json.loads(Path(f'episodes/{day}-{hour}.json').read_text())
+        if e['kind']!='baby-v1' or '#AIVideo' not in e['caption'] or not 0<len(e['title'])<=95:
+            raise ValueError('Invalid episode')
+        object_id(e['sha256'])
+        plan[hour]=e
+    if len({i['sha256'] for i in plan.values()})!=2 or len({i['caption'] for i in plan.values()})!=2:
+        raise ValueError('Duplicate daily video or caption')
+    return plan
+
+def scan_future(org,channels,day):
+    start=datetime.combine(day,clock(0),tzinfo=ISTANBUL)
+    stop=start+timedelta(days=7)
+    for service,channel in channels.items():
+        payload=graphql("""
+        query Slots($org: OrganizationId!, $channel: ChannelId!, $a: DateTime!, $b: DateTime!) {
+          posts(first: 50, input: {organizationId:$org,filter:{
+            channelIds:[$channel],dueAt:{start:$a,end:$b}
+          }}) { edges {node {dueAt status text}} pageInfo {hasNextPage} }
+        }""",dict(org=org,channel=channel,a=start.astimezone(timezone.utc).isoformat(),b=stop.astimezone(timezone.utc).isoformat()))['posts']
+        if payload['pageInfo']['hasNextPage']:
+            raise RuntimeError("Too many future posts to confirm")
+        print(service, 'seven-day count',len(payload['edges']))
+        for edge in payload['edges']:
+            entry=edge['node']
+            print(service,entry['dueAt'],entry['status'],'baby' if '#AIVideo' in (entry['text'] or '') else 'other')
+
+def process(mode,day,org,channels):
+    plan=read_day(day)
+    failures=[]
+    for hour,e in plan.items():
+        when=datetime.combine(day,clock(hour),tzinfo=ISTANBUL)
+        due=when.astimezone(timezone.utc).isoformat(timespec='seconds').replace('+00:00','Z')
+        url=None
+        for service,channel in channels.items():
+            if hour==19 and service=='youtube':
+                continue
+            label=f'{day} {hour}:00 {service}'
+            try:
+                posts=items_at_slot(org,channel,due)
+                if posts:
+                    if len(posts)!=1 or posts[0]['text']!=e['caption']:
+                        raise RuntimeError('Slot occupied. No change made.')
+                    post=posts[0]
+                elif mode=='schedule' and datetime.now(ISTANBUL)<when:
+                    if url is None:
+                        url=source_url(e['sha256'])
+                    if datetime.now(ISTANBUL)>=when:
+                        raise RuntimeError('Too late to post')
+                    post=schedule(channel,service,due,e,url)
+                else:
+                    raise RuntimeError('No receipt. No late post created.')
+                allowed=('sent',) if datetime.now(ISTANBUL)>=when else ('scheduled','sending','sent')
+                if post['status'] not in allowed:
+                    raise RuntimeError('Unexpected status: '+post['status'])
+                print(label, post['status'],post['dueAt'],flush=True)
+            except Exception as exc:
+                failures.append(label+' '+(str(exc) if isinstance(exc,RuntimeError) else type(exc).__name__))
+    if failures: raise RuntimeError('\n'.join(failures))
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=["schedule","verify","preflight"])
-    parser.add_argument("day", nargs="?", default=datetime.now(ISTANBUL).date().isoformat())
-    parser.add_argument("--video", type=Path)
-    parser.add_argument("--hour", type=int, choices=(17, 19), default=19)
-    args = parser.parse_args()
-    day = date.fromisoformat(args.day)
-    hour = args.hour
-    slot = f"{day}-{hour:02d}"
-    clock_label = f"{hour:02d}:00"
-    evening = datetime.combine(day,clock(hour),tzinfo=ISTANBUL)
-    due = evening.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
-    old_due = evening.replace(hour=12).astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
-
-    org, channels = resolve_channels()
-    print(f"Verified active Buffer channels for Chat Stories: {', '.join(channels)}.", flush=True)
-    if args.mode == "preflight":
+    parser=argparse.ArgumentParser()
+    parser.add_argument('mode',choices=['preflight','schedule','verify','check-media'])
+    parser.add_argument('day',nargs='?',default='')
+    args=parser.parse_args()
+    today=datetime.now(ISTANBUL).date()
+    day=date.fromisoformat(args.day) if args.day else today
+    org,channels=resolve_channels()
+    print('Active services:',','.join(channels),flush=True)
+    if args.mode=='preflight':
+        return scan_future(org,channels,day)
+    if args.mode=='check-media':
+        for hour,e in read_day(day).items():
+            source_url(e['sha256'])
+            print(day,hour,'media verified')
         return
-    episode_path = Path(f"episodes/{slot}.json")
-    if not episode_path.exists() and hour == 19:
-        episode_path = Path(f"episodes/{day}.json")
-    episode = json.loads(episode_path.read_text())
-    if args.mode == "schedule" and datetime.now(ISTANBUL) >= evening:
-        raise RuntimeError(f"Istanbul {clock_label} has passed for this episode. No late post was created.")
-    video_url = None
-    failures = []
-    for service, channel in channels.items():
-        try:
-            items = items_at_slot(org,channel,due)
-            matches = [post for post in items if post["text"] == episode["caption"]]
-            if len(matches) > 1:
-                raise RuntimeError(f"Multiple matching posts at {clock_label}.")
-            earlier = []
-            if args.mode == "schedule" and hour == 19 and day == date(2026,12,2):
-                earlier = [
-                    item for item in items_at_slot(org, channel, old_due)
-                    if item["text"] == episode["caption"] and item["status"] in ("scheduled","sending","sent")
-                ]
-            if earlier:
-                if len(earlier) > 1 or items or earlier[0]["status"] != "scheduled":
-                    raise RuntimeError("An earlier matching post exists. No duplicate was created.")
-                post = reschedule(earlier[0]["id"], due)
-            elif matches:
-                post = matches[0]
-            elif args.mode == "verify":
-                raise RuntimeError(f"No matching Buffer receipt for {clock_label}.")
-            elif items:
-                raise RuntimeError(f"{clock_label} is occupied by different content.")
-            else:
-                if video_url is None:
-                    video_url = upload_video(args.video,slot)
-                post = schedule(channel,service,due,episode,video_url)
-            eligible = ("sent",) if args.mode == "verify" else ("scheduled","sending","sent")
-            if post["status"] not in eligible:
-                raise RuntimeError(f"Buffer status is {post['status']}.")
-            print(f"{clock_label} {service}: {post['status']} at {post['dueAt']}")
-        except (RuntimeError,ValueError,KeyError) as error:
-            failures.append(f"{service}: {error}")
-    if failures:
-        raise RuntimeError("\n".join(failures))
+    if args.mode=='schedule' and not today<=day<=today+timedelta(days=1):
+        raise ValueError('Only today or tomorrow may be scheduled')
+    process(args.mode,day,org,channels)
 
-if __name__ == "__main__":
+if __name__=='__main__':
     try:
         main()
-    except (RuntimeError, OSError, ValueError, KeyError) as error:
+    except (RuntimeError,ValueError,FileNotFoundError) as error:
         sys.exit(str(error))

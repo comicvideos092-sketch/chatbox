@@ -130,6 +130,8 @@ jobs:
                   episode = {}
               due = target(hour)
               for service in p.TARGETS:
+                  if hour == 19 and service == "youtube" and (day >= date(2026,12,21) or episode.get("kind") == "baby-v1"):
+                      continue
                   found = None
                   if service in channels:
                       try:
@@ -138,7 +140,7 @@ jobs:
                               found = [edge["node"] for edge in result["edges"]]
                       except Exception:
                           pass
-                  buffer_audit(episode.get("title") or f"Chat Stories {hour}:00", "video", "cloud", service, due, episode.get("caption"), found)
+                  buffer_audit(episode.get("title") or f"Video {hour}:00", "video", "local" if episode.get("kind") == "baby-v1" else "cloud", service, due, episode.get("caption"), found)
           report = {"schema": 1, "repository": os.environ.get("GITHUB_REPOSITORY"), "run_id": os.environ.get("GITHUB_RUN_ID"),
                     "date": str(day), "observed_at": now.isoformat(), "rows": rows,
                     "production_note": "Production location is the configured workflow, not physical execution attestation."}

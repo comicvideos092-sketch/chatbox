@@ -1,20 +1,9 @@
-# Chat Stories
+# Baby video publishing
 
-A daily English comedy short assembled from one original episode script. The video uses a black group-chat screen, retains earlier messages as the conversation scrolls, and voices the characters with Kokoro before encoding a vertical MP4 with FFmpeg.
+Starting December 21, 2026, two distinct, AI-labeled vertical MP4s replace the chat episodes. The old renderers and episode files are historical only. A daily manifest under `babies/` and two dated, hour-specific files under `episodes/` are required. A missing manifest stops scheduling. There is no fallback to old content.
 
-GitHub Actions reads the dated file under `episodes/` at 17:15 Europe/Istanbul, renders it, uploads it to Cloudinary, and asks Buffer for an automatic Instagram Reel, TikTok video, and YouTube Short at 19:00 Europe/Istanbul on that date. Facebook and Pinterest are handled manually. Buffer, which owns the social queue, performs the publication. The workflow also has a read-only verification mode.
+The local client validates video and audio, requests short-lived signed upload forms on main and sends MP4s directly to the existing Cloudinary account. GitHub holds metadata only. The signing job accepts only the designated publisher and generates non-overwriting object names based on the file digest. The receiver key is ephemeral. The publishing job downloads and checks the original file against the manifest before scheduling.
 
-## Repository configuration
+At 10:15 Istanbul time the workflow schedules 17:00 Instagram Reels, TikTok and YouTube Shorts plus 19:00 Instagram Reels and TikTok. A 13:30 run recovers missing slots. At 19:45 it verifies sent receipts. Matching posts are reused. An occupied slot, an ambiguous channel or missing media fails closed. No late or immediate posts. Facebook and Pinterest remain manual.
 
-Existing Actions secrets are used under these supported names.
-
-- Buffer: `BUFFER_API_KEY`, `BUFFER_ACCESS_TOKEN`, or `BUFFER_TOKEN`.
-- Cloudinary: `CLOUDINARY_URL`, or the three secrets `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET`.
-- Optional repository variable or secret `BUFFER_ORGANIZATION_ID` to resolve multiple matching Buffer organizations. An ambiguous channel configuration stops before scheduling.
-- Optional repository variable `BUFFER_ACCOUNT_EMAIL` to override a changed primary address for this project.
-
-## Episode format
-
-Copy the shape of a dated episode JSON. Use 3–12 short English messages and a distinct voice for each speaker. Supported effects are `emphasis`, `bright`, `surprise`, `dry`, and `ring`. Use `ring` for a silent missed-call event. Optional photos use a direct HTTPS JPEG or PNG from Wikimedia Commons or Public Domain Pictures with an attributable license. Put the photo credit in the `credit` field and, when the license requires it, in the caption.
-
-Pushes on `main` with episode changes also let today’s installment be prepared early. The read-only 19:45 check reports what Buffer says was published. The same 19:00 slot is checked before creating each post, so rerunning can recover missing channels without recreating accepted ones. A Buffer error or occupied slot is reported for review. Manual runs use a date and a mode, with verification selected by default.
+Manual dispatch defaults to read-only preflight for seven days. Use check-media to validate both files, verify to check receipts, or schedule for today or tomorrow. The reporting workflow remains read-only.
