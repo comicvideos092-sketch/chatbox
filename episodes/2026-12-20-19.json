@@ -1,0 +1,55 @@
+{
+  "title": "I Texted ‘Rescue Me’ to My Date",
+  "chat": "Nina & Sam",
+  "subtitle": "Chat Stories",
+  "caption": "My date saw the text I meant to send my sister. #ChatStories #TextComedy",
+  "beats": [
+    {
+      "speaker": "Nina",
+      "text": "I didn't mean to text you 'rescue me'.",
+      "voice": "af_nicole",
+      "outgoing": true,
+      "effect": "surprise"
+    },
+    {
+      "speaker": "Sam",
+      "text": "It's okay. I can head out.",
+      "voice": "am_adam"
+    },
+    {
+      "speaker": "Nina",
+      "text": "Wait. I need help getting out of the booth.",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Sam",
+      "text": "Are you stuck?",
+      "voice": "am_adam"
+    },
+    {
+      "speaker": "Nina",
+      "text": "My jacket's caught under the seat.",
+      "voice": "af_nicole",
+      "outgoing": true,
+      "effect": "emphasis"
+    },
+    {
+      "speaker": "Sam",
+      "text": "Hang on. I've got it.",
+      "voice": "am_adam"
+    },
+    {
+      "speaker": "Nina",
+      "text": "Thanks. Do you still want dessert?",
+      "voice": "af_nicole",
+      "outgoing": true
+    },
+    {
+      "speaker": "Sam",
+      "text": "Yeah. Somewhere with chairs.",
+      "voice": "am_adam",
+      "effect": "dry"
+    }
+  ]
+}
