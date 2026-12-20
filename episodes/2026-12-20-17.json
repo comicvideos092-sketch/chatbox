@@ -47,11 +47,6 @@
     },
     {
       "speaker": "Ben",
-      "text": "She just lent it to the neighbor.",
-      "voice": "am_michael"
-    },
-    {
-      "speaker": "Ben",
       "text": "She lent it to the neighbor. Said there's no rush.",
       "voice": "am_michael",
       "effect": "dry"
