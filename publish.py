@@ -15,6 +15,7 @@ from urllib.error import URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
+import youtube_direct as yt
 
 
 TARGETS = ("instagram", "tiktok", "youtube")
@@ -134,7 +135,7 @@ def schedule(channel, service, due, episode, video_url):
         raise RuntimeError("Buffer returned a different publication time.")
     return post
 
-def source_url(digest):
+def source_url(digest, *, content=False):
     cfg = configure()
     if not re.fullmatch(r"[A-Za-z0-9_-]+", cfg.cloud_name):
         raise ValueError("Cloudinary account unavailable")
@@ -148,7 +149,7 @@ def source_url(digest):
                 raise ValueError("The original MP4 could not be verified")
     except URLError:
         raise RuntimeError("Cloudinary video is not ready") from None
-    return url
+    return body if content else url
 
 def read_day(day):
     marker=json.loads(Path(f'babies/{day}.json').read_text())
@@ -185,6 +186,7 @@ def scan_future(org,channels,day):
 def process(mode,day,org,channels):
     plan=read_day(day)
     failures=[]
+    youtube=None
     for hour,e in plan.items():
         when=datetime.combine(day,clock(hour),tzinfo=ISTANBUL)
         due=when.astimezone(timezone.utc).isoformat(timespec='seconds').replace('+00:00','Z')
@@ -197,6 +199,14 @@ def process(mode,day,org,channels):
                     if len(posts)!=1 or posts[0]['text']!=e['caption']:
                         raise RuntimeError('Slot occupied. No change made.')
                     post=posts[0]
+                elif service=='youtube' and yt.enabled(when):
+                    if youtube is None:
+                        youtube=yt.Channel()
+                    media=(lambda digest:source_url(digest,content=True)) if mode=='schedule' else None
+                    post=youtube.ensure(e,when,media)
+                    if not post:
+                        raise RuntimeError("YouTube receipt missing.")
+                    label+=' direct'
                 elif mode=='schedule' and datetime.now(ISTANBUL)<when:
                     if url is None:
                         url=source_url(e['sha256'])
