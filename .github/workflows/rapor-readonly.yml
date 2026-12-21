@@ -130,8 +130,6 @@ jobs:
                   episode = {}
               due = target(hour)
               for service in p.TARGETS:
-                  if hour == 19 and service == "youtube" and (day >= date(2026,12,21) or episode.get("kind") == "baby-v1"):
-                      continue
                   found = None
                   if service in channels:
                       try:

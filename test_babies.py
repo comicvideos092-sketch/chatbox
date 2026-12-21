@@ -21,14 +21,20 @@ class PublishingTest(unittest.TestCase):
         pub.process(mode,self.day,None,{s:s for s in pub.TARGETS})
     def test_retries_and_partial_failure(self):
         self.process()
-        self.assertEqual(len(self.posts),5)
-        key=next(iter(self.posts))
+        self.assertEqual(len(self.posts),6)
+        key=next(k for k in self.posts if k[0]=='youtube' and k[1][11:16]=='16:00')
         self.posts.pop(key)
-        self.process()
+        previous=dict(self.posts)
+        with patch.object(pub,'schedule',wraps=self.schedule) as create:
+            self.process()
+            self.process()
+            create.assert_called_once_with('youtube','youtube',key[1],self.plan[19],'test')
+        for slot,post in previous.items():
+            self.assertIs(self.posts[slot],post)
         self.process('verify')
-        self.assertEqual(len(self.posts),5)
-        self.assertEqual([d[11:16] for c,d in self.posts if c=='youtube'],['14:00'])
-        self.assertEqual(sorted(d[11:16] for c,d in self.posts if c=='instagram'),['14:00','16:00'])
+        self.assertEqual(len(self.posts),6)
+        for service in ('instagram','tiktok','youtube'):
+            self.assertEqual(sorted(d[11:16] for c,d in self.posts if c==service),['14:00','16:00'])
     def test_occupied(self):
         self.process()
         post=next(iter(self.posts.values()))[0]

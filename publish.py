@@ -190,8 +190,6 @@ def process(mode,day,org,channels):
         due=when.astimezone(timezone.utc).isoformat(timespec='seconds').replace('+00:00','Z')
         url=None
         for service,channel in channels.items():
-            if hour==19 and service=='youtube':
-                continue
             label=f'{day} {hour}:00 {service}'
             try:
                 posts=items_at_slot(org,channel,due)
