@@ -89,8 +89,9 @@ class Channel:
             raise RuntimeError("YouTube slot occupied or metadata mismatch.")
         if status.get("uploadStatus") not in ("uploaded", "processed"):
             raise RuntimeError("YouTube upload failed or was rejected.")
-        if not status.get("containsSyntheticMedia"):
-            raise RuntimeError("YouTube AI disclosure unconfirmed. Review existing upload.")
+        # videos.list omits the disclosure flag. Only a write can confirm it.
+        if status.get("containsSyntheticMedia") is False:
+            raise RuntimeError("YouTube AI disclosure was rejected. Review existing upload.")
         if status["privacyStatus"] == "public" and now() >= when:
             sent = stamp(info["publishedAt"])
             if not when - timedelta(minutes=1) <= sent < when + timedelta(hours=1):
@@ -128,4 +129,6 @@ class Channel:
             headers={**self.headers, "Content-Type": "video/mp4"}).json()
         result = self.videos([created["id"]])[0]
         self.recent.append(result)
+        if created.get("status", {}).get("containsSyntheticMedia") is not True:
+            raise RuntimeError("YouTube AI disclosure unconfirmed on insert. Review existing upload.")
         return self.receipt(result, episode, when)

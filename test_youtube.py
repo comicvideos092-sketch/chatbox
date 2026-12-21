@@ -29,7 +29,8 @@ class DirectTest(unittest.TestCase):
     def test_upload_and_retry(self):
         start = Mock(headers={'Location':'https://www.googleapis.com/upload/session'})
         done = Mock()
-        done.json.return_value={'id':'example'}
+        done.json.return_value={'id':'example','status':{'containsSyntheticMedia':True}}
+        self.video['status'].pop('containsSyntheticMedia')
         with patch.object(yt,'_request',side_effect=[start,done]) as req, patch.object(
                 self.ch,'videos',return_value=[self.video]):
             for _ in range(2):
@@ -40,6 +41,31 @@ class DirectTest(unittest.TestCase):
             self.assertTrue(status['containsSyntheticMedia'])
             self.assertEqual(status['privacyStatus'],'private')
             self.media.assert_called_once_with(self.e['sha256'])
+
+    def test_disclosure_checked_in_write_response(self):
+        start = Mock(headers={'Location':'https://www.googleapis.com/upload/session'})
+        done = Mock()
+        done.json.return_value={'id':'example','status':{}}
+        with patch.object(yt,'_request',side_effect=[start,done]) as req, patch.object(
+                self.ch,'videos',return_value=[self.video]):
+            with self.assertRaisesRegex(RuntimeError,'unconfirmed on insert'):
+                self.ch.ensure(self.e,self.when,self.media)
+            self.assertEqual(req.call_count,2)
+            self.assertEqual(len(self.ch.recent),1)
+
+    def test_list_omits_disclosure_but_still_checks_time_and_visibility(self):
+        self.ch.recent=[self.video]
+        status=self.video['status']
+        status.pop('containsSyntheticMedia')
+        self.assertEqual(self.ch.ensure(self.e,self.when,self.media)['status'],'scheduled')
+        status['publishAt']=(self.when+timedelta(hours=1)).isoformat()
+        with self.assertRaises(RuntimeError):
+            self.ch.ensure(self.e,self.when,self.media)
+        status['publishAt']=self.when.isoformat()
+        status['containsSyntheticMedia']=False
+        with self.assertRaises(RuntimeError):
+            self.ch.ensure(self.e,self.when,self.media)
+        self.media.assert_not_called()
 
     def test_private_without_schedule(self):
         self.ch.recent=[self.video]
@@ -63,6 +89,7 @@ class DirectTest(unittest.TestCase):
 
     def test_public(self):
         self.ch.recent=[self.video]
+        self.video['status'].pop('containsSyntheticMedia')
         self.video['status']['privacyStatus']='public'
         self.video['snippet']['publishedAt']=self.when.isoformat()
         with patch.object(yt,'now',return_value=self.when+timedelta(minutes=12)):
